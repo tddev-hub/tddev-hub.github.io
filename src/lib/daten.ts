@@ -34,4 +34,11 @@ export const BRIEFINGS: Briefing[] = [
       ['Entwurf C', 'Klar & handwerklich', 'entwurf-klar.html'],
     ],
     fragebogen: 'fragebogen.html' },
+  // Testkunde zum Ausprobieren des Ablaufs (Theo, 15.12.): frei erfunden, überall als Beispiel gekennzeichnet.
+  { code: 'test-atelier-mira', kunde: 'Atelier Mira (Testkunde, Beispieldaten)', anrede: 'Hallo Mira',
+    entwuerfe: [
+      ['Entwurf A', 'Ruhig & hell', 'entwurf-ruhig.html'],
+      ['Entwurf B', 'Kräftig & modern', 'entwurf-kraeftig.html'],
+    ],
+    fragebogen: 'fragebogen.html' },
 ];

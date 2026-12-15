@@ -3,11 +3,10 @@
 .hero{overflow-x:clip}
 /* „Deine Website“: die vier Schritte erscheinen einzeln, während man scrollt (Theo, 15.12.: ruhig, nicht zu schnell) */
 ol.steps{position:relative}
-ol.steps.zeigen::after{content:"";position:absolute;left:37px;top:38px;bottom:38px;width:2px;background:currentColor;opacity:.35;transform-origin:top;transform:scaleY(var(--linie,0));transition:transform 1.4s cubic-bezier(.25,.6,.25,1);z-index:0}
-ol.steps.zeigen li{position:relative;z-index:1;animation:none;opacity:0;transform:translateX(-48px);transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.7,.2,1),background-color .4s}
-ol.steps.zeigen li::before{transform:scale(.4);transition:transform .9s cubic-bezier(.3,1.5,.5,1) .5s}
-ol.steps.zeigen li.da{opacity:1;transform:none}
-ol.steps.zeigen li.da::before{transform:none}
+ol.steps.zeigen::after{content:"";position:absolute;left:37px;top:38px;bottom:38px;width:2px;background:currentColor;opacity:.35;transform-origin:top;transform:scaleY(var(--linie,0));z-index:0}
+/* Schritte folgen direkt dem Scrollen (Theo, 15.12.: Animationen am Scrollen orientieren); --p kommt aus startseite.js */
+ol.steps.zeigen li{position:relative;z-index:1;animation:none;opacity:var(--p,0);transform:translateX(calc((1 - var(--p,0)) * -48px))}
+ol.steps.zeigen li::before{transform:scale(calc(.4 + .6 * var(--p,0)))}
 @media(prefers-reduced-motion:reduce){ol.steps.zeigen li,ol.steps.zeigen li::before,ol.steps.zeigen::after{opacity:1;transform:none;transition:none}}
 /* Beispiel-Kundenseite im Startbild: lebendiger und präsenter (Theo, 15.12.). Inhalt ist erfunden und als Beispiel beschriftet. */
 .hero .pic{min-height:420px}
@@ -44,14 +43,11 @@ ol.steps.zeigen li.da::before{transform:none}
 .web-band ul.gets li::before{width:36px;height:36px;top:0;background:var(--acc);border-radius:50%}
 .web-band ul.gets li::after{content:"";position:absolute;left:12px;top:9px;width:9px;height:15px;border:solid var(--on);border-width:0 3.5px 3.5px 0;transform:rotate(45deg)}
 .web-band .gets-note{opacity:.8}
-.gets-box.anim{opacity:0;transform:translateY(40px) rotate(-1.5deg);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);animation:none}
-.gets-box.anim li{opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.5s + var(--i)*.45s)}
-.gets-box.anim li::before{transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(.7s + var(--i)*.45s)}
-.gets-box.anim li::after{clip-path:inset(100% 0 0 0);transition:clip-path .45s ease;transition-delay:calc(1.05s + var(--i)*.45s)}
-.gets-box.anim .gets-note{opacity:0;transition:opacity 1s ease 2.1s}
-.gets-box.anim.da{opacity:1;transform:none}
-.gets-box.anim.da li{opacity:1;transform:none}.gets-box.anim.da li::before{transform:none}.gets-box.anim.da li::after{clip-path:inset(0)}
-.gets-box.anim.da .gets-note{opacity:.8}
+.gets-box.anim{animation:none;opacity:var(--p,0);transform:translateY(calc((1 - var(--p,0)) * 40px)) rotate(calc((1 - var(--p,0)) * -1.5deg))}
+.gets-box.anim li{opacity:var(--p,0);transform:translateY(calc((1 - var(--p,0)) * 12px))}
+.gets-box.anim li::before{transform:scale(var(--p,0))}
+.gets-box.anim li::after{clip-path:inset(calc((1 - var(--p,0)) * 100%) 0 0 0)}
+.gets-box.anim .gets-note{opacity:calc(var(--p,0) * .8)}
 /* App-Symbole im iPhone führen zur jeweiligen App-Seite (Theo, 15.12.) */
 .ph-app{display:grid;justify-items:center;gap:4px;width:100%;text-decoration:none;color:inherit;border-radius:14px;transition:transform .2s}
 .ph-app:hover{transform:scale(1.08)}.ph-app:focus-visible{outline:3px solid #fff;outline-offset:2px}
