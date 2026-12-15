@@ -39,3 +39,18 @@ ol.steps.zeigen li.da::before{transform:none}
 .hero{position:relative}
 .ms-wz{position:absolute;left:max(2vw,8px);bottom:0;width:min(46vw,480px);height:auto;color:var(--acc);opacity:.07;pointer-events:none;z-index:0;stroke-width:1.6}
 .hero .in{position:relative;z-index:1}
+/* „Deine Website“, rechte Spalte: als eigene Karte abgesetzt, Häkchen zeichnen sich nacheinander (Theo, 15.12.) */
+.web-band .gets-box{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(24px,3.4vw,40px);box-shadow:0 40px 80px -36px rgba(0,0,20,.55);position:relative;overflow:hidden}
+.web-band .gets-box>*{position:relative;z-index:1}.web-band .gets-box::after{content:"";position:absolute;right:-70px;bottom:-90px;width:180px;height:180px;border-radius:50%;background:#ff8f73;opacity:.18}
+.web-band ul.gets li{padding-left:52px}
+.web-band ul.gets li::before{width:36px;height:36px;top:0;background:var(--acc);border-radius:50%}
+.web-band ul.gets li::after{content:"";position:absolute;left:12px;top:9px;width:9px;height:15px;border:solid var(--on);border-width:0 3.5px 3.5px 0;transform:rotate(45deg)}
+.web-band .gets-note{opacity:.8}
+.gets-box.anim{opacity:0;transform:translateY(40px) rotate(-1.5deg);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);animation:none}
+.gets-box.anim li{opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.5s + var(--i)*.45s)}
+.gets-box.anim li::before{transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(.7s + var(--i)*.45s)}
+.gets-box.anim li::after{clip-path:inset(100% 0 0 0);transition:clip-path .45s ease;transition-delay:calc(1.05s + var(--i)*.45s)}
+.gets-box.anim .gets-note{opacity:0;transition:opacity 1s ease 2.1s}
+.gets-box.anim.da{opacity:1;transform:none}
+.gets-box.anim.da li{opacity:1;transform:none}.gets-box.anim.da li::before{transform:none}.gets-box.anim.da li::after{clip-path:inset(0)}
+.gets-box.anim.da .gets-note{opacity:.8}
