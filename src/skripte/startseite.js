@@ -13,14 +13,14 @@ const ph = $('.hero .phone'), wi = $('.hero .win'), hinweis = $('.scroll-hinweis
 let strecke = 0, oben = 0, ende = 1;
 function messen() {
   if (!pin || ruhig) return;
-  hero.style.top = '0px'; pin.style.height = ''; hero.style.minHeight = '';
-  const kh = getComputedStyle(kopf).position === 'sticky' ? kopf.offsetHeight : 0;
-  if (kh && innerWidth > 820) hero.style.minHeight = (innerHeight - kh) + 'px';   // Computer: Startbild füllt den Bildschirm
-  oben = Math.min(kh, innerHeight - hero.offsetHeight);
+  // Startbereich ist genau so hoch wie der sichtbare Bereich unter der Kopfzeile und steht ab dem ersten Pixel still
+  const kh = getComputedStyle(kopf).position.includes('sticky') ? kopf.offsetHeight : 0;
+  hero.classList.add('fest');
+  hero.style.height = (innerHeight - kh) + 'px';
+  oben = kh;
   strecke = Math.round(innerHeight * .85);
   hero.style.top = oben + 'px';
-  pin.style.height = (hero.offsetHeight + strecke) + 'px';
-  // Animation läuft ab dem ersten Pixel Scrollen und ist fertig, wenn der Startbereich sich wieder löst
+  pin.style.height = (innerHeight - kh + strecke) + 'px';
   ende = Math.max(1, pin.getBoundingClientRect().top + scrollY - oben + strecke);
 }
 function heldZeichnen() {

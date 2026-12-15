@@ -12,6 +12,7 @@ export interface Referenz {
   logoDunkel?: string;
   farbe?: string;          // Akzentfarbe der Kachel
   seit?: string;           // z. B. "Dezember 2026"
+  eigene?: boolean;        // eigene Projekte (dolabst.de) stehen immer am Ende
 }
 
 export const REFERENZEN: Referenz[] = [
@@ -21,14 +22,13 @@ export const REFERENZEN: Referenz[] = [
     text: 'Unser eigener Auftritt, gebaut mit derselben Vorlage wie jede Kundenseite.',
     url: '#pwa', linkText: 'Als App testen',
     logoHell: '/logo/dolabst-logo-hell.svg', logoDunkel: '/logo/dolabst-logo-dunkel.svg',
-    farbe: '#1f35d6', seit: 'Dezember 2026',
+    farbe: '#1f35d6', seit: 'Dezember 2026', eigene: true,
   },
 ];
 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
-export const referenzenHtml = () => `<div class="refs">
-${REFERENZEN.map(r => {
+const karte = (r: Referenz) => {
   const extern = r.url && /^https?:/.test(r.url);
   const bild = r.bild
     ? `<img src="${esc(r.bild)}" alt="" loading="lazy" width="1200" height="750">`
@@ -38,6 +38,11 @@ ${REFERENZEN.map(r => {
     <div class="ref-text"><h3>${esc(r.name)}</h3><ul class="ref-tags">${r.art.map(a => `<li>${esc(a)}</li>`).join('')}</ul><p>${esc(r.text)}</p>
     ${r.url ? `<a class="ref-link" href="${esc(r.url)}"${extern ? ' target="_blank" rel="noopener"' : ''}>${esc(r.linkText || 'Ansehen')} ${extern ? '↗' : '→'}</a>` : ''}${r.seit ? `<span class="ref-seit">Online seit ${esc(r.seit)}</span>` : ''}</div>
   </article>`;
-}).join('\n')}
+};
+
+// Reihenfolge: Kundenprojekte, dann „Dein Projekt“, dann eigene Projekte (dolabst.de) am Ende
+export const referenzenHtml = () => `<div class="refs">
+${REFERENZEN.filter(r => !r.eigene).map(karte).join('\n')}
   <a class="ref ref-frei rv" href="#start" data-art="Neue Website"><span class="ref-plus" aria-hidden="true">+</span><h3>Dein Projekt</h3><p>Hier ist Platz für deine Website. Erzähl uns davon, der Start ist kostenfrei.</p><span class="ref-link">Anfrage starten →</span></a>
+${REFERENZEN.filter(r => r.eigene).map(karte).join('\n')}
 </div>`;

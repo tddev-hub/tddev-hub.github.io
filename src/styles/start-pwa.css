@@ -99,3 +99,34 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:700}button.btn:disab
 .danke-haken{display:inline-grid;width:64px;height:64px;border-radius:50%;background:var(--acc);position:relative}
 .danke-haken::after{content:"";position:absolute;left:24px;top:14px;width:13px;height:25px;border:solid var(--on);border-width:0 5px 5px 0;transform:rotate(45deg)}
 .msg a{color:var(--acc);font-weight:700}
+
+/* Startbereich passt immer genau in den Bildschirm (Klasse .fest setzt startseite.js) */
+.hero.fest{overflow:hidden;padding-block:clamp(14px,4vh,56px);display:flex;align-items:center}
+.hero.fest>.in{width:100%;max-height:100%}
+.hero.fest .pic{min-height:clamp(240px,52vh,440px)}
+.hero.fest h1{font-size:clamp(34px,min(6vw,8.2vh),64px)}
+@media(max-width:820px){
+  .hero.fest{align-items:stretch}
+  .hero.fest>.in{display:flex;flex-direction:column;align-items:stretch;gap:clamp(12px,2.5vh,24px)}
+  .hero.fest>.in{height:100%}
+  .hero.fest .pic{flex:1 1 0;min-height:170px;container-type:size}
+  .hero.fest .phone{width:min(44%,46cqh);padding:9cqh 4% 4%}
+  .hero.fest h1{font-size:clamp(30px,min(9vw,5.4vh),44px);margin-bottom:10px}
+  .hero.fest .badge{margin-bottom:10px}
+  .hero.fest .lead{margin-bottom:14px}
+}
+@media(max-width:820px) and (max-height:700px){.hero.fest .badge{display:none}}
+/* Neben dem Formular: was als Nächstes passiert und direkter Kontakt, läuft beim Scrollen mit */
+.start-info{align-self:start}
+@media(min-width:821px){.start-info{position:sticky;top:100px}}
+.weiter{list-style:none;margin:8px 0 26px;padding:0;display:grid;gap:4px;counter-reset:w}
+.weiter li{counter-increment:w;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;padding:12px 0;position:relative}
+.weiter li::before{content:counter(w);grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bg);color:var(--acc);font-weight:800;box-shadow:inset 0 0 0 2px var(--acc)}
+.weiter li:not(:last-child)::after{content:"";position:absolute;left:19px;top:56px;bottom:-8px;width:2px;background:var(--s3)}
+.weiter b{font-size:18px}.weiter span{opacity:.8}
+.direkt{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;background:var(--bg);box-shadow:0 0 0 1px var(--s3);max-width:420px}
+.direkt img{width:44px;height:44px;border-radius:12px;flex:none}
+.direkt p{margin:0;font-size:15px;opacity:.8}.direkt a{font-weight:700;color:var(--acc);text-decoration:none;font-size:17px}.direkt a:hover{text-decoration:underline}
+/* Versteckte Auswahlfelder dürfen die Seite am Handy nicht verbreitern */
+.chips label{position:relative}.chips input{left:0;top:0;width:1px;height:1px;margin:0}
+.hp{left:auto!important;clip-path:inset(50%)}
