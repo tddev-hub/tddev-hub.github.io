@@ -1,5 +1,6 @@
-// Cloudflare Worker für das Anfrageformular auf dolabst.de.
+// Cloudflare Worker für das Anfrageformular und die Fragebögen (Kundenbereich) auf dolabst.de.
 // Nimmt die Anfrage an, prüft Turnstile (Spamschutz) und die Felder, und schickt sie per Resend an kontakt@dolabst.de.
+// Fragebögen kommen mit { typ: 'fragebogen', code, kunde, text } und werden als Mail weitergeleitet.
 // Es wird nichts gespeichert. Einrichtung: siehe worker/ANLEITUNG.md
 //
 // Geheimnisse (in Cloudflare unter Settings → Variables and Secrets, Typ „Secret“):
@@ -44,8 +45,22 @@ export default {
     const ts = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form }).then(r => r.json()).catch(() => ({}));
     if (!ts.success) return antwort(400, { ok: false, grund: 'spamschutz' });
 
-    // 2. Felder prüfen (dieselben Regeln wie im Browser, nur knapper)
     const text = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max);
+    const senden = (betreff, inhalt, antwortAn) => fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: env.ABSENDER, to: [env.EMPFAENGER || 'kontakt@dolabst.de'], ...(antwortAn ? { reply_to: antwortAn } : {}), subject: betreff, text: inhalt }),
+    });
+
+    // Fragebogen aus dem Kundenbereich (src/skripte/fragebogen.js): fertiger Text, nur weiterleiten
+    if (d.typ === 'fragebogen') {
+      const code = text(d.code, 64), kunde = text(d.kunde, 120).replace(/\s+/g, ' '), inhalt = text(d.text, 15000);
+      if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(code) || !inhalt) return antwort(400, { ok: false });
+      const r = await senden(`Fragebogen: ${kunde || code} (${code})`, inhalt);
+      return r.ok ? antwort(200, { ok: true }) : antwort(502, { ok: false, grund: 'versand' });
+    }
+
+    // 2. Felder prüfen (dieselben Regeln wie im Browser, nur knapper)
     const name = text(d.name, 80).replace(/\s+/g, ' ');
     const mail = text(d.mail, 254);
     if (!/^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u.test(name) || name.replace(/[^\p{L}]/gu, '').length < 2) return antwort(400, { ok: false, grund: 'name' });
@@ -62,15 +77,7 @@ export default {
     };
 
     // 3. Mail an DoLabst senden (Antwort geht direkt an die anfragende Person)
-    const r = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: env.ABSENDER, to: [env.EMPFAENGER || 'kontakt@dolabst.de'], reply_to: mail,
-        subject: `Projektanfrage: ${name}${art.length ? ' (' + art.join(', ') + ')' : ''}`,
-        text: mailText(a),
-      }),
-    });
+    const r = await senden(`Projektanfrage: ${name}${art.length ? ' (' + art.join(', ') + ')' : ''}`, mailText(a), mail);
     if (!r.ok) return antwort(502, { ok: false, grund: 'versand' });
     return antwort(200, { ok: true });
   },
