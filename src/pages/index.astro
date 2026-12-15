@@ -5,6 +5,7 @@
 import Kopfdaten from '../components/Kopfdaten.astro';
 import inhalt from '../inhalte/startseite.html?raw';
 import css from '../styles/start.css?raw';
+import extra from '../styles/start-extra.css?raw';
 ---
 <!doctype html>
 <html lang="de">
@@ -15,9 +16,19 @@ import css from '../styles/start.css?raw';
 <meta name="description" content="DoLabst aus Münster: Websites und Apps nach deinen Vorgaben. Persönlich, durchdacht, ohne Tracker.">
 <Kopfdaten />
 <style is:inline set:html={css}></style>
-<style is:inline>/* Ergänzung zum Entwurf: schräges iPhone darf auf dem Handy nicht seitlich überstehen */ .hero{overflow-x:clip}</style>
+<style is:inline set:html={extra}></style>
 </head>
 <body>
 <Fragment set:html={inhalt} />
+<script is:inline>{
+// Schritte in „Deine Website“ nacheinander einblenden, sobald sie ins Bild kommen
+const ol = document.querySelector('ol.steps');
+if (ol && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  ol.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i));
+  ol.classList.add('zeigen');
+  const beob = new IntersectionObserver(e => { if (e[0].isIntersecting) { ol.classList.add('da'); beob.disconnect(); } }, { threshold: .25 });
+  beob.observe(ol);
+}
+}</script>
 </body>
 </html>
