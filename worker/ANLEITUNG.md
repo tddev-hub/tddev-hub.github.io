@@ -38,5 +38,7 @@ const FORMULAR = { ziel: 'https://dolabst-anfrage.….workers.dev', turnstile: '
 ```
 Danach sendet das Formular direkt, und du bekommst jede Anfrage als Mail an kontakt@dolabst.de. „Antworten“ geht direkt an die anfragende Person.
 
+Dieselben zwei Werte zusätzlich in `src/lib/fragebogen.ts` unter `VERSAND` eintragen. Dann senden auch die Fragebögen im Kundenbereich direkt über den Worker (Betreff „Fragebogen: <Kunde> (<code>)“). Ohne Eintrag öffnen sie weiter eine fertige Mail.
+
 ## Was in der Mail steht
-Oben die Angaben lesbar, unten ein Block „Vorlage für den Fragebogen (Schritt 2)“ mit `vorname`, `auftrag`, `branche`, `gefunden`, `ziele`, `links`, `domain`. Den Block direkt in die CONFIG des Fragebogens beim Anlegen des Kunden übernehmen.
+Oben die Angaben lesbar, unten ein Block „Vorlage für den Fragebogen (Schritt 2)“ mit `vorname`, `auftrag`, `branche`, `gefunden`, `ziele`, `links`, `domain`. Den Block beim Anlegen des Kunden unverändert in `src/lib/daten.ts` unter `fragebogen.vorlage` einfügen (Muster: `test-atelier-mira`).

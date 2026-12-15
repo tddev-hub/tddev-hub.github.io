@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fragebogen – Loredana Chantal</title>
+<meta name="claude:search" content="Kurzer, vorausgefüllter Fragebogen für ein Website-Projekt: sieben Schritte, eine Frage pro Bildschirm mit Fortschrittsbalken, am Ende eine fertige Zusammenfassung zum Kopieren oder Senden. Wie ein Onboarding-Formular oder Kunden-Fragebogen einer Webdesign-Agentur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#121316);--card:light-dark(#ffffff,#1c1d22);--ink:light-dark(#16181d,#eeeef0);--muted:light-dark(#5d6170,#a3a6b2);--line:light-dark(#e2e2dc,#2e3038);--acc:light-dark(#3346c8,#8f9dff);--acc-ink:light-dark(#ffffff,#10122a);--soft:light-dark(#eceefb,#23264a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 10px}
+h1{font-size:clamp(32px,6vw,46px)}h2{font-size:clamp(26px,4.6vw,36px)}
+p{margin:0 0 14px}.muted{color:var(--muted)}.small{font-size:14px}
+button,input,textarea,select{font:inherit;color:inherit}
+input[type=text],input[type=url],input[type=email],textarea,select{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:680px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top b{font-weight:600;font-size:15px;margin-right:auto}
+.top span{font-size:14px;color:var(--muted);white-space:nowrap}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .35s ease}
+</style>
+<div class="top"><div class="in"><b id="brand">Fragebogen</b><span id="count"></span></div><div class="bar"><i id="bar"></i></div></div>
+
+<style>
+main{max-width:680px;margin:auto;padding:36px 20px 120px}
+.step{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}
+.found{white-space:pre-line}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;user-select:none}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip:has(input:checked){border-color:var(--acc);background:var(--soft)}
+.chip::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
+.chip.box::before{border-radius:5px}
+.chip:has(input:checked)::before{border-color:var(--acc);background:var(--acc);box-shadow:inset 0 0 0 3px var(--card)}
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.style{border:2px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;background:var(--card);display:block}
+.style:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
+.style input{position:absolute;opacity:0}
+.style .pv{aspect-ratio:4/3;display:grid;place-content:center;gap:6px;padding:12px;text-align:center}
+.style .pv b{font-family:"Source Serif 4",serif;font-size:20px;line-height:1.1}
+.style .pv i{display:block;height:6px;border-radius:3px;margin:auto}
+.style div.t{padding:10px 12px;font-size:14px}.style div.t strong{display:block;font-size:15px}
+@media(max-width:560px){.styles{grid-template-columns:1fr}.style .pv{aspect-ratio:16/7}}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 44px;gap:8px;margin-bottom:8px}
+.row button{border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:20px;line-height:1}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) 44px}.row input:nth-child(2){grid-column:1;grid-row:2}}
+.add{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;padding:10px 0;min-height:44px}
+label.f{display:block;font-weight:600;margin:18px 0 6px}
+.nav{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line)}
+.nav .in{max-width:680px;margin:auto;padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:space-between}
+.btn{min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--acc);color:var(--acc-ink);font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn[hidden]{display:none}
+pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;max-height:340px;overflow:auto}
+.done{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.note{font-size:13px;color:var(--muted);margin-top:22px}
+</style>
+<main id="app"></main>
+<div class="nav"><div class="in"><button class="btn ghost" id="back" type="button">Zurück</button><button class="btn" id="next" type="button">Los geht's</button></div></div>
+
+<script>
+{
+/* ===== Pro Kunde anpassen ===== */
+const CONFIG={
+ kunde:"Loredana Chantal",
+ vorname:"Loredana",
+ betreuer:"Theo Dost (DoLabst)",
+ email:"kontakt@dolabst.de",
+ gefunden:"Du bist Loredana und lebst mit deinem Partner auf einem Resthof auf dem Land – mit Schafen (Wolli!), Gemüsegarten und viel gutem Essen.\nAuf Instagram (rund 379.000 Follower) zeigst du Landküche, Sauerteig, Hochbeet, euren Van und Reisen nach Dänemark.\nDein Kochbuch „Meine wunderbare Landküche“ ist im Becker Joest Volk Verlag erschienen.\nFür Kooperationen bist du unter contact@loredanachantal.com erreichbar.",
+ bereiche:[["Über mich",1],["Meine Themen",1],["Kochbuch",1],["Events & Termine",1],["Kooperationen / Kontakt",1],["Rezepte",0],["Presse",0],["Shop / Produkte",0]],
+ stile:[
+  {id:"ruhig",name:"Ruhig & warm",text:"Wie dein Kochbuch: Leinen, Serifenschrift, Fotoraster",bg:"#a39683",fg:"#fff",bar:"#2b2824"},
+  {id:"modern",name:"Modern & bewegt",text:"Dunkel, große Fotos, Scroll-Animationen",bg:"#14120f",fg:"#f4efe6",bar:"#a39683"},
+  {id:"leicht",name:"Hell & verspielt",text:"Viel Weiß, frische Farben, locker",bg:"#fdf6e9",fg:"#2f4a2b",bar:"#f0a81c"}
+ ],
+ entwuerfe:[["Entwurf „Ruhig & warm“","https://claude.ai/artifact/JBhKL4azjxJs567ZLX3Wgw"],["Entwurf „Modern & bewegt“","https://claude.ai/artifact/Lia9vahmvrH7oD1yt6t4tj"]],
+ links:[["Instagram","https://www.instagram.com/loredanachantal/"],["Alle Links","https://linktr.ee/loredanachantal"],["Kochbuch","https://www.amazon.de/dp/3954533863"]]
+};
+/* ============================== */
+
+const KEY="briefing-"+CONFIG.kunde;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={step:0,passt:"",korrektur:"",ziel:[],bereiche:CONFIG.bereiche.filter(b=>b[1]).map(b=>b[0]),bereichExtra:"",stil:"",vorbild:"",stilNotiz:"",links:CONFIG.links.map(l=>[...l]),fotos:"",fotoLink:"",rechte:false,logo:"",domain:"",domainName:"",termin:"",sonst:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const app=document.getElementById("app"),next=document.getElementById("next"),back=document.getElementById("back"),bar=document.getElementById("bar"),count=document.getElementById("count");
+document.getElementById("brand").textContent="Fragebogen · "+CONFIG.kunde;
+const chips=(name,opts,multi,sel)=>`<div class="chips">${opts.map(o=>`<label class="chip${multi?" box":""}"><input type="${multi?"checkbox":"radio"}" name="${name}" value="${esc(o)}" ${(multi?sel.includes(o):sel===o)?"checked":""}>${esc(o)}</label>`).join("")}</div>`;
+
+const steps=[
+ {render:()=>`<h1>Hallo ${esc(CONFIG.vorname)}!</h1><p>Damit deine neue Website genau zu dir passt, brauche ich ein paar kurze Antworten von dir.</p><div class="card"><p><b>7 Fragen · ca. 5 Minuten</b></p><p class="muted small" style="margin:0">Vieles habe ich schon vorausgefüllt – du musst nur bestätigen oder korrigieren. Dein Fortschritt bleibt in diesem Browser gespeichert, du kannst also jederzeit pausieren.</p></div>`,btn:"Los geht's"},
+ {render:()=>`<h2>Stimmt das so?</h2><p class="muted">Das habe ich über dich gefunden:</p><div class="card found">${esc(CONFIG.gefunden)}</div>${chips("passt",["Passt genau","Fast – kleine Korrektur","Nicht ganz – ich erkläre es"],false,S.passt)}<div id="korr" ${S.passt&&S.passt!=="Passt genau"?"":"hidden"}><label class="f" for="korrektur">Was sollen wir ändern?</label><textarea id="korrektur" data-k="korrektur">${esc(S.korrektur)}</textarea></div>`,ok:()=>!!S.passt},
+ {render:()=>`<h2>Was soll die Website vor allem für dich tun?</h2><p class="muted">Mehrfachauswahl möglich.</p>${chips("ziel",["Gefunden werden & Eindruck machen","Kooperationsanfragen bekommen","Kochbuch / Produkte verkaufen","Events bekannt machen","Alles an einem Ort bündeln"],true,S.ziel)}`,ok:()=>S.ziel.length>0},
+ {render:()=>`<h2>Was soll auf die Seite?</h2><p class="muted">Ich habe schon vorgeschlagen, was ich für sinnvoll halte.</p>${chips("bereiche",CONFIG.bereiche.map(b=>b[0]),true,S.bereiche)}<label class="f" for="bx">Fehlt etwas? <span class="muted">(optional)</span></label><input type="text" id="bx" data-k="bereichExtra" value="${esc(S.bereichExtra)}">`,ok:()=>S.bereiche.length>0},
+ {render:()=>`<h2>Welcher Stil gefällt dir?</h2><p class="muted">Zwei erste Entwürfe kannst du dir direkt ansehen: ${CONFIG.entwuerfe.map(e=>`<a href="${esc(e[1])}">${esc(e[0])}</a>`).join(" · ")}</p><div class="styles">${CONFIG.stile.map(s=>`<label class="style"><input type="radio" name="stil" value="${esc(s.id)}" ${S.stil===s.id?"checked":""}><div class="pv" style="background:${s.bg};color:${s.fg}"><b>Aa</b><i style="width:60%;background:${s.bar}"></i><i style="width:40%;background:${s.bar};opacity:.5"></i></div><div class="t"><strong>${esc(s.name)}</strong>${esc(s.text)}</div></label>`).join("")}</div><label class="f" for="vb">Eine Website, die dir gefällt? <span class="muted">(optional)</span></label><input type="url" id="vb" data-k="vorbild" placeholder="https://" value="${esc(S.vorbild)}"><label class="f" for="sn">Was soll auf keinen Fall sein? <span class="muted">(optional)</span></label><input type="text" id="sn" data-k="stilNotiz" value="${esc(S.stilNotiz)}">`,ok:()=>!!S.stil},
+ {render:()=>`<h2>Deine Links</h2><p class="muted">Wohin sollen Besucher klicken können? Ergänze oder streiche einfach.</p><div id="links">${S.links.map((l,i)=>`<div class="row"><input type="text" aria-label="Bezeichnung" data-l="${i}" data-c="0" value="${esc(l[0])}"><input type="url" aria-label="Link" data-l="${i}" data-c="1" value="${esc(l[1])}"><button type="button" data-del="${i}" aria-label="Entfernen">×</button></div>`).join("")}</div><button type="button" class="add" id="addl">+ Link hinzufügen</button>`},
+ {render:()=>`<h2>Fotos & Logo</h2><p class="muted">Gute Fotos machen die halbe Website aus.</p>${chips("fotos",["Ich schicke einen Link zu meinen Fotos","Nehmt Fotos von meinem Instagram","Bitte zusammen überlegen"],false,S.fotos)}<div ${S.fotos.startsWith("Ich schicke")?"":"hidden"}><label class="f" for="fl">Link zum Ordner (z. B. Google Drive, Dropbox, iCloud)</label><input type="url" id="fl" data-k="fotoLink" placeholder="https://" value="${esc(S.fotoLink)}"></div><div class="chips"><label class="chip box"><input type="checkbox" id="rechte" ${S.rechte?"checked":""}>Ich habe die Rechte an diesen Fotos</label></div><p class="muted small">Logo vorhanden?</p>${chips("logo",["Ja, kommt mit den Fotos","Nein, Schriftzug reicht","Wäre schön, eins zu haben"],false,S.logo)}`,ok:()=>!!S.fotos&&(S.fotos.startsWith("Bitte")||S.rechte)},
+ {render:()=>`<h2>Zum Schluss</h2><p class="muted">Ganz kurz das Organisatorische.</p><p class="small"><b>Hast du schon eine Domain?</b></p>${chips("domain",["Ja","Nein","Weiß ich nicht"],false,S.domain)}<div ${S.domain==="Ja"?"":"hidden"}><input type="text" aria-label="Domain" data-k="domainName" placeholder="z. B. loredanachantal.com" value="${esc(S.domainName)}"></div><p class="small" style="margin-top:18px"><b>Bis wann soll die Seite online sein?</b></p>${chips("termin",["So bald wie möglich","In 1–2 Monaten","Kein Zeitdruck"],false,S.termin)}<label class="f" for="so">Sonst noch etwas? <span class="muted">(optional)</span></label><textarea id="so" data-k="sonst">${esc(S.sonst)}</textarea>`,ok:()=>!!S.domain&&!!S.termin,btn:"Zusammenfassung erstellen"},
+ {render:()=>`<h1>Danke, ${esc(CONFIG.vorname)}!</h1><p>Hier ist deine Zusammenfassung. Schick es bitte an ${esc(CONFIG.betreuer)}: <b>${esc(CONFIG.email)}</b></p><div class="done"><button class="btn" id="copy" type="button">Zusammenfassung kopieren</button><a class="btn ghost" id="mail" style="display:inline-flex;align-items:center;text-decoration:none" href="#">Per E-Mail öffnen</a><button class="btn ghost" id="dbsave" type="button" hidden>Direkt senden</button></div><p class="muted small" id="msg" aria-live="polite"></p><pre id="out"></pre><p class="note">Deine Antworten liegen nur in diesem Browser, bis du sie selbst kopierst oder sendest.</p>`,btn:""}
+];
+const total=steps.length-2;
+
+function briefing(){
+ const st=CONFIG.stile.find(s=>s.id===S.stil);
+ const L=[`# Fragebogen`,`kunde: ${CONFIG.kunde}`,`datum: ${new Date().toLocaleDateString("de-DE")}`,``,
+ `## 1 zusammenfassung`,`status: ${S.passt}`,`korrektur: ${S.korrektur||"-"}`,``,
+ `## 2 ziele`,...S.ziel.map(z=>`- ${z}`),``,
+ `## 3 bereiche`,...S.bereiche.map(b=>`- ${b}`),`ergaenzung: ${S.bereichExtra||"-"}`,``,
+ `## 4 stil`,`auswahl: ${st?st.name+" ("+st.id+")":"-"}`,`vorbild: ${S.vorbild||"-"}`,`vermeiden: ${S.stilNotiz||"-"}`,``,
+ `## 5 links`,...S.links.filter(l=>l[0]||l[1]).map(l=>`- ${l[0]}: ${l[1]}`),``,
+ `## 6 material`,`fotos: ${S.fotos}`,`foto_link: ${S.fotoLink||"-"}`,`rechte_bestaetigt: ${S.rechte?"ja":"nein"}`,`logo: ${S.logo||"-"}`,``,
+ `## 7 organisatorisches`,`domain: ${S.domain}${S.domainName?" ("+S.domainName+")":""}`,`termin: ${S.termin}`,`sonstiges: ${S.sonst||"-"}`];
+ return L.join("\n");
+}
+
+function render(){
+ const s=steps[S.step];
+ app.innerHTML=`<section class="step">${s.render()}</section>`;
+ const n=Math.min(Math.max(S.step,0),total);
+ bar.style.width=(S.step===0?0:Math.min(100,(S.step/(total+1))*100))+"%";
+ count.textContent=S.step>0&&S.step<=total?`Frage ${S.step} von ${total}`:"";
+ back.hidden=S.step===0;
+ next.hidden=s.btn==="";
+ next.textContent=s.btn||"Weiter";
+ upd();
+ if(S.step===steps.length-1){bar.style.width="100%";finish()}
+ const h=app.querySelector("h1,h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+ window.scrollTo(0,0);
+}
+function upd(){const s=steps[S.step];next.disabled=!!s.ok&&!s.ok();next.style.opacity=next.disabled?.45:1}
+
+app.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.type==="radio"){S[t.name]=t.value;save();
+  if(["passt","fotos","domain"].includes(t.name)){const keep=t.name;render();}else upd();return}
+ if(t.type==="checkbox"){
+  if(t.id==="rechte")S.rechte=t.checked;
+  else{const arr=S[t.name];const i=arr.indexOf(t.value);if(t.checked&&i<0)arr.push(t.value);if(!t.checked&&i>=0)arr.splice(i,1)}
+  save();upd()}
+});
+app.addEventListener("input",e=>{
+ const t=e.target;
+ if(t.dataset.k){S[t.dataset.k]=t.value;save();upd()}
+ if(t.dataset.l!==undefined){S.links[+t.dataset.l][+t.dataset.c]=t.value;save()}
+});
+app.addEventListener("click",e=>{
+ const t=e.target;
+ if(t.id==="addl"){S.links.push(["",""]);save();render();const ins=app.querySelectorAll('#links input');ins[ins.length-2]?.focus()}
+ if(t.dataset.del!==undefined){S.links.splice(+t.dataset.del,1);save();render()}
+});
+next.addEventListener("click",()=>{if(next.disabled)return;if(S.step<steps.length-1){S.step++;save();render()}});
+back.addEventListener("click",()=>{if(S.step>0){S.step--;save();render()}});
+
+async function finish(){
+ const text=briefing();
+ document.getElementById("out").textContent=text;
+ const msg=document.getElementById("msg");
+ const mail=document.getElementById("mail");
+ mail.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Fragebogen "+CONFIG.kunde)+"&body="+encodeURIComponent(text);
+ document.getElementById("copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(text);msg.textContent="Kopiert! Jetzt einfach in eine E-Mail einfügen."}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("out"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);msg.textContent="Text ist markiert – bitte mit Strg+C bzw. ⌘+C kopieren."}
+ });
+ try{
+  const db=await claude.use("db");
+  if(db){const b=document.getElementById("dbsave");if(!b)return;b.hidden=false;
+   b.addEventListener("click",async()=>{b.disabled=true;
+    try{await db.doc("briefings/"+Date.now()).set({kunde:CONFIG.kunde,text,erstellt:new Date().toISOString()});msg.textContent="Gesendet – danke!";b.textContent="Gesendet ✓"}
+    catch(e){b.disabled=false;msg.textContent="Direktes Senden hat nicht geklappt. Bitte kopieren und per E-Mail schicken."}})}
+ }catch(e){}
+}
+render();
+}
+</script>
+</body>
+</html>
