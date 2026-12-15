@@ -1,0 +1,11 @@
+# Nur nötig, wenn der Worker per Kommandozeile (npx wrangler deploy) veröffentlicht wird.
+# Einfacher Weg ohne Kommandozeile: siehe ANLEITUNG.md
+name = "dolabst-anfrage"
+main = "anfrage.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ABSENDER = "DoLabst Formular <formular@dolabst.de>"
+EMPFAENGER = "kontakt@dolabst.de"
+ERLAUBT = "https://dolabst.de"
+# Geheimnisse NICHT hier eintragen, sondern: npx wrangler secret put TURNSTILE_SECRET / RESEND_API_KEY

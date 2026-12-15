@@ -1,0 +1,132 @@
+/* Ergänzungen 15.12. abends: Startbild-Pin, Website als App, Formular, Referenzen */
+/* Kopfzeile bleibt am Computer oben stehen */
+/* Kopfzeile mit Logo bleibt immer oben angeheftet (Theo, 15.12.) */
+body>header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+@media(max-width:820px){
+  body>header .in{flex-wrap:nowrap;min-height:56px;gap:12px}
+  body>header .logo img{height:40px}
+  body>header nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:16px;font-size:15px;padding-block:8px;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent);padding-right:18px}
+  body>header nav::-webkit-scrollbar{display:none}
+  body>header nav a{flex:none}
+}
+html{scroll-padding-top:84px}@media(max-width:820px){html{scroll-padding-top:68px}}
+/* Startbild: bleibt stehen, solange die Animation läuft (Höhe/Top setzt startseite.js) */
+.hero-pin{position:relative}
+.hero-pin .hero{position:sticky;top:0;display:grid;align-items:center}
+.scroll-hinweis{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;opacity:.7;letter-spacing:.04em;pointer-events:none;z-index:2}
+.scroll-hinweis span{width:22px;height:34px;border-radius:12px;border:2px solid currentColor;position:relative}
+.scroll-hinweis span::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:currentColor;animation:rad 1.6s ease-in-out infinite}
+@keyframes rad{0%{transform:none;opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+@media(max-width:820px){.scroll-hinweis{display:none}}
+@media(prefers-reduced-motion:reduce){.scroll-hinweis{display:none}.hero-pin .hero{position:relative}}
+.k-karten>div{transition:opacity .15s linear}
+
+/* Website als App */
+.pwa-band{background:var(--bg);overflow:hidden}
+.kicker{display:inline-block;margin:0 0 12px;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#d8573a}
+@media(prefers-color-scheme:dark){.kicker{color:#ff8f73}}
+.pwa-band h2{max-width:14em}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:700}button.btn:disabled{opacity:.7;cursor:default}
+.pwa-hilfe{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--soft);font-size:16px;max-width:30em}
+.pwa-hilfe ol{margin:8px 0 0;padding-left:22px}.pwa-hilfe li{margin:4px 0}.pwa-hilfe .sym{display:inline-block;padding:0 6px;border-radius:6px;background:var(--s3)}
+.pwa-demo{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,40px);flex-wrap:wrap}
+.pwa-phone{position:relative;width:min(56vw,200px);aspect-ratio:9/18.5;border-radius:34px;background:linear-gradient(160deg,#1f35d6,#7d8cff 55%,#ff8f73);padding:40px 14px 14px;box-shadow:0 30px 60px -24px rgba(20,30,90,.5),inset 0 0 0 6px #111}
+.pwa-screen{display:grid;gap:18px}
+.pwa-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;justify-items:center}
+.pwa-row i{width:100%;max-width:38px;aspect-ratio:1;border-radius:24%;background:rgba(255,255,255,.28)}
+.pwa-icon{display:grid;justify-items:center;gap:3px;width:100%;max-width:38px;position:relative}
+.pwa-icon img{width:100%;height:auto;border-radius:24%;box-shadow:0 6px 14px -4px rgba(0,0,0,.45);transform:scale(var(--ip,1)) rotate(calc((1 - var(--ip,1)) * -20deg));opacity:clamp(0,var(--ip,1) * 1.5,1)}
+.pwa-icon small{opacity:var(--ip,1)}
+.pwa-icon small{font-size:10px;color:#fff;white-space:nowrap}
+.pwa-plus{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px;font-weight:700;font-size:18px}
+.pwa-plus li{padding-left:34px;position:relative}
+.pwa-plus li::before{content:"";position:absolute;left:0;top:.1em;width:24px;height:24px;border-radius:50%;background:var(--acc)}
+.pwa-plus li::after{content:"";position:absolute;left:8.5px;top:.32em;width:6px;height:11px;border:solid var(--on);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+
+/* Formular */
+.form .opt{font-weight:400;font-size:13px;opacity:.6;margin-left:4px}
+.chips.klein span{min-height:38px;padding:0 13px;font-size:15px}
+.chips input[type=radio]{position:absolute;opacity:0}
+.form .extra{margin-top:8px}
+.form input[aria-invalid=true]{border-color:#d33a2c;background:color-mix(in srgb,#d33a2c 7%,var(--soft))}
+.feld-f{margin:2px 0 0;font-size:14px;color:#c0352a;min-height:0}
+@media(prefers-color-scheme:dark){.feld-f{color:#ff8a7a}}
+.feld-f:empty{display:none}
+.feld-f .tipp{color:var(--ink)}
+.vorschlag{font:inherit;font-weight:700;color:var(--acc);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.link-zeile+.link-zeile{margin-top:8px}
+.link-feld{position:relative;display:flex;align-items:center;gap:6px}
+.link-feld input{padding-right:110px!important}
+.link-art{position:absolute;right:46px;font-size:13px;font-weight:700;color:#1d8a4e;pointer-events:none;white-space:nowrap}
+.link-zeile:first-child .link-art{right:14px}
+@media(prefers-color-scheme:dark){.link-art{color:#5fd38f}}
+.link-weg{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--s3);background:none;color:inherit;font-size:20px;cursor:pointer}
+.mehr{justify-self:start;margin-top:8px;font:inherit;font-size:15px;font-weight:700;color:var(--acc);background:none;border:1.5px dashed var(--acc);border-radius:999px;padding:8px 16px;cursor:pointer}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Referenzen */
+.refs{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;align-items:stretch}
+.ref{display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:22px;background:var(--soft);transition:transform .25s,box-shadow .25s}
+.ref:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px rgba(20,30,90,.45)}
+.ref-bild{margin:16px 16px 0;border-radius:14px;overflow:hidden;background:var(--win);box-shadow:0 0 0 1px var(--s3)}
+.ref-bar{display:flex;align-items:center;gap:5px;height:26px;padding:0 10px;background:var(--winbar)}.ref-bar i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.3}.ref-bar span{margin-left:8px;font-size:12px;opacity:.7}
+.ref-inhalt{aspect-ratio:16/9;display:grid;place-items:center}
+.ref-inhalt>img{width:100%;height:100%;object-fit:cover}
+.logo-flaeche .ref-inhalt{background:radial-gradient(120% 90% at 85% 110%,color-mix(in srgb,#ff8f73 30%,transparent),transparent 60%),radial-gradient(90% 80% at 0% 0%,color-mix(in srgb,var(--ref) 22%,transparent),transparent 70%),var(--bg)}
+.logo-flaeche .ref-inhalt>img{width:58%;height:auto;object-fit:contain}
+.ref-text{padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ref-text p{margin:0}
+.ref-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ref-tags li{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--ref) 14%,transparent);color:var(--acc)}
+.ref-link{font-weight:700;color:var(--acc);text-decoration:none;margin-top:auto}.ref-link:hover{text-decoration:underline}
+.ref-seit{font-size:13px;opacity:.6}
+.ref-frei{background:none;border:2px dashed color-mix(in srgb,var(--acc) 45%,transparent);text-decoration:none;padding:28px;justify-content:center;gap:8px;min-height:280px;opacity:1}
+.ref-frei p{margin:0;opacity:.8;max-width:26em}
+.ref-plus{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#1f35d6,#ff8f73);color:#fff;font-size:30px;font-weight:300;margin-bottom:6px}
+.ref-frei .ref-link{margin-top:6px}
+.ref-frei:hover{border-color:var(--acc)}
+
+/* Einblendungen folgen dem Scrollen (vor und zurück), --p setzt startseite.js */
+.rv.rs{animation:none;opacity:var(--p,1);transform:translateY(calc((1 - var(--p,1)) * 28px))}
+.ref.rv.rs:hover{transform:translateY(-4px)}
+/* Formular: Auftrag als klare Karten, Danke-Ansicht */
+.chips.wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.chips.wahl label{display:flex}
+.chips.wahl span{flex:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:64px;padding:10px 16px;border-radius:16px;line-height:1.25}
+.chips.wahl b{font-size:16px}.chips.wahl small{font-size:13px;opacity:.75;font-weight:400}
+.ts:empty{display:none}.ts{margin-top:10px}
+.danke{text-align:center;padding:30px 10px}.danke h3{font-size:26px;margin:14px 0 6px}.danke p{margin:0;opacity:.85}
+.danke-haken{display:inline-grid;width:64px;height:64px;border-radius:50%;background:var(--acc);position:relative}
+.danke-haken::after{content:"";position:absolute;left:24px;top:14px;width:13px;height:25px;border:solid var(--on);border-width:0 5px 5px 0;transform:rotate(45deg)}
+.msg a{color:var(--acc);font-weight:700}
+
+/* Startbereich passt immer genau in den Bildschirm (Klasse .fest setzt startseite.js) */
+.hero.fest{overflow:hidden;padding-block:clamp(14px,4vh,56px);display:flex;align-items:center}
+.hero.fest>.in{width:100%;max-height:100%}
+.hero.fest .pic{min-height:clamp(240px,52vh,440px)}
+.hero.fest h1{font-size:clamp(34px,min(6vw,8.2vh),64px)}
+@media(max-width:820px){
+  .hero.fest{align-items:stretch}
+  .hero.fest>.in{display:flex;flex-direction:column;align-items:stretch;gap:clamp(12px,2.5vh,24px)}
+  .hero.fest>.in{height:100%}
+  .hero.fest .pic{flex:1 1 0;min-height:170px;container-type:size}
+  .hero.fest .phone{width:min(44%,46cqh);padding:9cqh 4% 4%}
+  .hero.fest h1{font-size:clamp(30px,min(9vw,5.4vh),44px);margin-bottom:10px}
+  .hero.fest .badge{margin-bottom:10px}
+  .hero.fest .lead{margin-bottom:14px}
+}
+@media(max-width:820px) and (max-height:700px){.hero.fest .badge{display:none}}
+/* Neben dem Formular: was als Nächstes passiert und direkter Kontakt, läuft beim Scrollen mit */
+.start-info{align-self:start}
+@media(min-width:821px){.start-info{position:sticky;top:100px}}
+.weiter{list-style:none;margin:8px 0 26px;padding:0;display:grid;gap:4px;counter-reset:w}
+.weiter li{counter-increment:w;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;padding:12px 0;position:relative}
+.weiter li::before{content:counter(w);grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bg);color:var(--acc);font-weight:800;box-shadow:inset 0 0 0 2px var(--acc)}
+.weiter li:not(:last-child)::after{content:"";position:absolute;left:19px;top:56px;bottom:-8px;width:2px;background:var(--s3)}
+.weiter b{font-size:18px}.weiter span{opacity:.8}
+.direkt{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;background:var(--bg);box-shadow:0 0 0 1px var(--s3);max-width:420px}
+.direkt img{width:44px;height:44px;border-radius:12px;flex:none}
+.direkt p{margin:0;font-size:15px;opacity:.8}.direkt a{font-weight:700;color:var(--acc);text-decoration:none;font-size:17px}.direkt a:hover{text-decoration:underline}
+/* Versteckte Auswahlfelder dürfen die Seite am Handy nicht verbreitern */
+.chips label{position:relative}.chips input{left:0;top:0;width:1px;height:1px;margin:0}
+.hp{left:auto!important;clip-path:inset(50%)}
