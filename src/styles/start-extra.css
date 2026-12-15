@@ -9,3 +9,24 @@ ol.steps.zeigen li::before{transform:scale(.4);transition:transform .9s cubic-be
 ol.steps.zeigen li.da{opacity:1;transform:none}
 ol.steps.zeigen li.da::before{transform:none}
 @media(prefers-reduced-motion:reduce){ol.steps.zeigen li,ol.steps.zeigen li::before,ol.steps.zeigen::after{opacity:1;transform:none;transition:none}}
+/* Beispiel-Kundenseite im Startbild: lebendiger und präsenter (Theo, 15.12.). Inhalt ist erfunden und als Beispiel beschriftet. */
+.hero .pic{min-height:420px}
+.hero .k-win{inset:0 14% 6% -2%;border-radius:16px;box-shadow:0 0 0 1px var(--s3),0 40px 80px -30px rgba(20,30,90,.45)}
+.k-site{--k-ton:#c2603f;--k-hell:#fbf1ea;--k-dunkel:#2d1d17;background:var(--k-hell);color:var(--k-dunkel);height:calc(100% - 30px);padding:14px 18px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:14px;font-size:12px;line-height:1.3}
+.k-nav{display:flex;align-items:center;gap:14px}.k-nav strong{display:flex;align-items:center;gap:6px;font-size:14px;margin-right:auto}
+.k-nav strong i{width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--k-ton)}.k-nav span{opacity:.7}
+.k-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;align-items:center}
+.k-txt{display:grid;gap:7px;justify-items:start}.k-txt small{font-size:11px;color:var(--k-ton);font-weight:700}
+.k-txt b{font-size:clamp(18px,2.3vw,26px);line-height:1.05;letter-spacing:-.02em}.k-txt em{font-style:normal;opacity:.75}
+.k-txt u{text-decoration:none;background:var(--k-ton);color:#fff;font-weight:700;padding:7px 14px;border-radius:999px;margin-top:4px}
+.k-bild{position:relative;aspect-ratio:1/1;max-height:100%;border-radius:14px;overflow:hidden;background:linear-gradient(170deg,#f6c7a8,#e98f6c 60%,#b9533a)}
+.k-sonne{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:#ffe9c9;top:12%;right:12%;opacity:.9}
+.k-vase{position:absolute;left:18%;bottom:0;width:32%;height:62%;background:#5b2f22;border-radius:44% 44% 10% 10%/30% 30% 8% 8%}
+.k-vase::before{content:"";position:absolute;left:30%;top:-10%;width:40%;height:16%;background:#5b2f22;border-radius:4px}
+.k-schale{position:absolute;right:10%;bottom:0;width:42%;height:22%;background:#fbf1ea;border-radius:0 0 50% 50%/0 0 100% 100%}
+.k-karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.k-karten div{background:#fff;border-radius:10px;padding:6px;display:grid;gap:5px;box-shadow:0 6px 14px -10px rgba(45,29,23,.5)}
+.k-karten i{display:block;height:34px;border-radius:7px}.k-karten span{font-weight:700;padding:0 2px 2px}
+.k1{background:linear-gradient(135deg,#e98f6c,#c2603f)}.k2{background:linear-gradient(135deg,#9db7a5,#5f8a74)}.k3{background:linear-gradient(135deg,#f3d9a4,#d9a24e)}
+.k-win .cap{color:var(--k-dunkel,#2d1d17);opacity:.6}
+@media(max-width:520px){.hero .pic{min-height:360px}.k-site{font-size:10px;padding:10px 12px 30px;gap:10px}.k-nav span{display:none}.k-karten i{height:24px}}
