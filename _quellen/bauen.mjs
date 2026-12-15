@@ -97,7 +97,7 @@ function kontaktBereich(id) {
 }
 const rechtsLinks = app => `<a href="/${app.id}/privacy/">Privacy Policy</a> · <a href="/${app.id}/datenschutz/">Datenschutzerklärung</a>`;
 const CSS = readFileSync(join(quellen, 'stil.css'), 'utf8');
-function rahmen({ titel, sprache, inhalt, bereich, beschreibung, noindex }) {
+function rahmen({ titel, sprache, inhalt, bereich, beschreibung, noindex, privat }) {
   const de = sprache === 'de';
   const app = APPS.find(a => a.id === bereich);
   const marke = app
@@ -111,8 +111,8 @@ function rahmen({ titel, sprache, inhalt, bereich, beschreibung, noindex }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titel)}</title>
-<meta name="description" content="${esc(beschreibung || titel)}">
-<meta name="color-scheme" content="dark light">${noindex ? '<meta name="robots" content="noindex">' : ''}
+${privat ? '' : `<meta name="description" content="${esc(beschreibung || titel)}">`}
+<meta name="color-scheme" content="dark light">${noindex ? '<meta name="robots" content="noindex">' : ''}${privat ? '<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">' : ''}
 <style>${CSS}</style>
 </head>
 <body>
@@ -136,6 +136,91 @@ function schreiben(ordner, html) {
 for (const [datei, ordner, sprache, titel, bereich] of SEITEN) {
   const inhalt = `<article class="text">\n${markdown(readFileSync(join(quellen, datei), 'utf8'))}</article>`;
   schreiben(ordner, rahmen({ titel, sprache, inhalt, bereich, noindex: ordner === 'impressum' }));
+}
+
+// ---------- Kunden-Briefings unter dolabst.de/briefing/ ----------
+// dolabst.de/briefing/ zeigt nur ein Feld „Zugangscode“. Der Code ist gleichzeitig der Ordnername:
+// Code „doris-z3v3c5“ führt zu dolabst.de/briefing/doris-z3v3c5/. Eine Liste der Codes steht nirgends
+// auf der Website: Die Seite prüft nur, ob der Ordner existiert. Alles unter /briefing/ ist noindex.
+// NEUEN KUNDEN HINZUFÜGEN – so geht's:
+//   1. Code ausdenken: Vorname + Bindestrich + 6 zufällige Zeichen (a–z, 2–9), z. B. 'anna-q8m4tx'.
+//   2. Entwürfe und Fragebogen als HTML in briefing/<code>/ ablegen (Dateinamen wie unten bei `dateien`).
+//      In jede Datei in den <head>: <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+//      Im Fragebogen die Entwurf-Links auf die Dateien im selben Ordner zeigen lassen (z. B. "entwurf-frisch.html").
+//   3. Hier unten einen Eintrag ergänzen und bauen: node _quellen/bauen.mjs
+//   4. Kunde bekommt: dolabst.de/briefing und seinen Code (oder direkt den Link dolabst.de/briefing/<code>/).
+const BRIEFINGS = [
+  { code: 'doris-z3v3c5', kunde: 'laufen lernen wie barfuß', anrede: 'Hallo Doris',
+    entwuerfe: [
+      ['Entwurf A', 'Hell & frisch', 'entwurf-frisch.html'],
+      ['Entwurf B', 'Bunt & verspielt', 'entwurf-verspielt.html'],
+      ['Entwurf C', 'Klar & handwerklich', 'entwurf-klar.html'],
+    ],
+    fragebogen: 'fragebogen.html' },
+];
+const BRIEFING_CSS = `<style>
+.feld{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0 8px}
+.feld input{font:inherit;padding:10px 16px;border-radius:999px;border:1px solid var(--rand);background:var(--flaeche);color:var(--text);min-width:0;flex:1 1 220px;max-width:320px}
+.feld input:focus{outline:2px solid var(--akzent);outline-offset:1px}
+.feld button{font:inherit;border:0;cursor:pointer;margin:0}
+.hinweis{min-height:1.6em;color:var(--akzent);margin:4px 0 0}
+.karte .pfeil{margin-left:auto;color:var(--leise);flex:none}
+</style>`;
+
+// Zugangsseite dolabst.de/briefing/
+schreiben('briefing', rahmen({
+  titel: 'Briefing – DoLabst', sprache: 'de', privat: true,
+  inhalt: `${BRIEFING_CSS}
+<section class="held">
+  <h1>Briefing</h1>
+  <p class="unter">Deine Entwürfe und dein Fragebogen.</p>
+  <form class="feld" id="form" autocomplete="off">
+    <label for="code" class="klein" style="flex-basis:100%;margin:0">Zugangscode</label>
+    <input id="code" name="code" type="text" inputmode="text" autocapitalize="none" spellcheck="false" placeholder="z. B. name-a1b2c3" required>
+    <button class="knopf" type="submit">Öffnen</button>
+  </form>
+  <p class="hinweis" id="hinweis" role="status"></p>
+  <p class="klein">Keinen Code bekommen? Schreib an <a href="mailto:kontakt@dolabst.de">kontakt@dolabst.de</a>.</p>
+</section>
+<script>
+const form = document.getElementById('form'), feld = document.getElementById('code'), hinweis = document.getElementById('hinweis');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const code = feld.value.trim().toLowerCase().replace(/\\s+/g, '');
+  if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(code)) { hinweis.textContent = 'Bitte gib deinen Zugangscode ein.'; return; }
+  hinweis.textContent = 'Einen Moment …';
+  const ziel = '/briefing/' + code + '/';
+  try {
+    const antwort = await fetch(ziel, { method: 'HEAD', cache: 'no-store' });
+    if (antwort.ok) { location.href = ziel; return; }
+  } catch (err) {}
+  hinweis.textContent = 'Diesen Code kennen wir nicht. Bitte prüf die Schreibweise.';
+});
+</script>`
+}));
+
+// Startseite je Kunde dolabst.de/briefing/<code>/
+for (const b of BRIEFINGS) {
+  schreiben(`briefing/${b.code}`, rahmen({
+    titel: `Briefing – ${b.kunde}`, sprache: 'de', privat: true,
+    inhalt: `${BRIEFING_CSS}
+<section class="held">
+  <h1>${esc(b.anrede)}!</h1>
+  <p class="unter">Website-Briefing für ${esc(b.kunde)}</p>
+  <p class="klein">Schau dir die Entwürfe in Ruhe an und füll danach den Fragebogen aus.</p>
+</section>
+<section class="schritte">
+  <h2 style="margin:0">1. Entwürfe ansehen</h2>
+${b.entwuerfe.map(([nr, name, datei]) => `  <a class="karte" href="${datei}" target="_blank" rel="noopener">
+    <div><h2>${esc(nr)}</h2><p>${esc(name)}</p></div><span class="pfeil">öffnet in neuem Tab ↗</span>
+  </a>`).join('\n')}
+  <h2 style="margin:16px 0 0">2. Fragebogen ausfüllen</h2>
+  <a class="karte hervor" href="${b.fragebogen}">
+    <span class="nr">?</span><div><h2>Fragebogen</h2><p>Höchstens 7 kurze Fragen, vieles ist schon vorausgefüllt.</p></div>
+  </a>
+</section>
+<section class="kontakt"><h2>Fragen?</h2><p><a href="mailto:kontakt@dolabst.de">kontakt@dolabst.de</a></p></section>`
+  }));
 }
 
 // ---------- Startseite ----------
