@@ -48,6 +48,18 @@ if (box && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-mot
   const b2 = new IntersectionObserver(e => { if (e[0].isIntersecting) { box.classList.add('da'); b2.disconnect(); } }, { rootMargin: '0px 0px -20% 0px', threshold: .3 });
   b2.observe(box);
 }
+// „Deine App“ im iPhone: zur Anfrage springen, Wunsch vormerken, Formular kurz aufleuchten lassen
+const da = document.querySelector('.deine-app'), start = document.getElementById('start');
+if (da && start) da.addEventListener('click', ev => {
+  ev.preventDefault();
+  const noch = document.getElementById('noch');
+  if (noch && !noch.value.trim()) noch.value = 'Ich interessiere mich für eine eigene App.';
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  start.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' });
+  history.replaceState(null, '', '#start');
+  start.classList.remove('da-ziel'); setTimeout(() => start.classList.add('da-ziel'), ruhig ? 0 : 650);
+  setTimeout(() => document.getElementById('name')?.focus({ preventScroll: true }), ruhig ? 0 : 900);
+});
 }</script>
 </body>
 </html>
