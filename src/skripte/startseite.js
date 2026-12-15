@@ -10,20 +10,22 @@ const glatt = t => t * t * (3 - 2 * t);
 // und die Beispiel-Website nach vorn gekommen ist. Danach scrollt die Seite normal weiter.
 const pin = $('.hero-pin'), hero = $('.hero'), kopf = $('body > header');
 const ph = $('.hero .phone'), wi = $('.hero .win'), hinweis = $('.scroll-hinweis');
-let strecke = 0, oben = 0;
+let strecke = 0, oben = 0, ende = 1;
 function messen() {
   if (!pin || ruhig) return;
   hero.style.top = '0px'; pin.style.height = ''; hero.style.minHeight = '';
   const kh = getComputedStyle(kopf).position === 'sticky' ? kopf.offsetHeight : 0;
-  if (kh) hero.style.minHeight = (innerHeight - kh) + 'px';   // Computer: Startbild füllt den Bildschirm
+  if (kh && innerWidth > 820) hero.style.minHeight = (innerHeight - kh) + 'px';   // Computer: Startbild füllt den Bildschirm
   oben = Math.min(kh, innerHeight - hero.offsetHeight);
   strecke = Math.round(innerHeight * .85);
   hero.style.top = oben + 'px';
   pin.style.height = (hero.offsetHeight + strecke) + 'px';
+  // Animation läuft ab dem ersten Pixel Scrollen und ist fertig, wenn der Startbereich sich wieder löst
+  ende = Math.max(1, pin.getBoundingClientRect().top + scrollY - oben + strecke);
 }
 function heldZeichnen() {
   if (!ph) return;
-  const p = ruhig || !strecke ? 1 : klemm((oben - pin.getBoundingClientRect().top) / strecke);
+  const p = ruhig || !strecke ? 1 : klemm(scrollY / ende);
   const a = glatt(klemm(p / .75));                     // iPhone richtet sich auf, Website kommt nach vorn
   ph.style.transform = `translate(${8 * (1 - a) + 26 * a}px,${10 * (1 - a) + 18 * a}px) rotate(${14 * (1 - a)}deg) scale(${1 - .1 * a})`;
   ph.style.zIndex = a > .4 ? 1 : 3; wi.style.zIndex = a > .4 ? 3 : 1;
@@ -130,7 +132,14 @@ if (f) {
     const erste = $('#links input');   // Bei „Website erneuern“ zuerst nach der jetzigen Seite fragen
     if (erste) erste.placeholder = art.includes('Redesign') ? 'Adresse deiner jetzigen Website' : 'z. B. instagram.com/deinname oder @deinname';
   }
-  f.addEventListener('change', e => { if (['art', 'branche'].includes(e.target.name)) wuenscheZeigen(); });
+  f.addEventListener('change', e => {
+    const t = e.target;
+    if (t.name === 'art' && t.checked && ['Neue Website', 'Redesign'].includes(t.value)) {   // entweder neue oder bestehende Website
+      const anders = f.querySelector(`input[name="art"][value="${t.value === 'Redesign' ? 'Neue Website' : 'Redesign'}"]`);
+      if (anders) anders.checked = false;
+    }
+    if (['art', 'branche'].includes(t.name)) wuenscheZeigen();
+  });
 
   // Andere Stellen der Seite können eine Auswahl vormerken (z. B. „Deine App“ im iPhone)
   const vormerken = art => { const i = f.querySelector(`input[name="art"][value="${art}"]`); if (i && !i.checked) { i.checked = true; wuenscheZeigen(); } };
