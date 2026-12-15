@@ -33,6 +33,14 @@ if (ol && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-moti
   }, { rootMargin: '0px 0px -22% 0px', threshold: .6 });
   li.forEach(x => beob.observe(x));
 }
+// Karte rechts daneben: abgesetzt hereinkommen, Häkchen nacheinander
+const box = document.querySelector('.web-band .gets-box');
+if (box && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  box.querySelectorAll('li').forEach((x, i) => x.style.setProperty('--i', i));
+  box.classList.add('anim');
+  const b2 = new IntersectionObserver(e => { if (e[0].isIntersecting) { box.classList.add('da'); b2.disconnect(); } }, { rootMargin: '0px 0px -20% 0px', threshold: .3 });
+  b2.observe(box);
+}
 }</script>
 </body>
 </html>
