@@ -1,0 +1,41 @@
+---
+// Rahmen für alle Unterseiten (App-Seiten, Rechtstexte, Briefing).
+// Inhalte und Adressen dieser Seiten bleiben unverändert, nur das Design kommt aus dem Klar-Entwurf.
+import Kopfdaten from '../components/Kopfdaten.astro';
+import '../styles/tokens.css';
+import '../styles/seiten.css';
+import { APPS } from '../lib/daten';
+
+interface Props { titel: string; sprache: 'de' | 'en'; bereich?: string; beschreibung?: string; noindex?: boolean; privat?: boolean }
+const { titel, sprache, bereich, beschreibung, noindex, privat } = Astro.props;
+const de = sprache === 'de';
+const app = APPS.find(a => a.id === bereich);
+const mail = app?.mail || 'kontakt@dolabst.de';
+const symbolKlasse = app?.symbol && !app.symbol.endsWith('.svg') ? 'app-symbol' : undefined;
+---
+<!doctype html>
+<html lang={sprache}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titel}</title>
+{!privat && <meta name="description" content={beschreibung || titel}>}
+<meta name="color-scheme" content="dark light">
+{noindex && <meta name="robots" content="noindex">}
+{privat && <><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"></>}
+<Kopfdaten />
+</head>
+<body>
+<header class="kopf"><div class="breite">{app
+  ? <><a class="marke" href={app.startseite ? `/${app.id}/` : '/'}>{app.symbol ? <img class={symbolKlasse} src={app.symbol} alt="" width="32" height="32"> : <span class="logo">{app.name[0]}</span>}{app.name}</a><nav><a href="/">DoLabst</a><a href="/impressum/">{de ? 'Impressum' : 'Legal notice'}</a></nav></>
+  : <><a class="marke" href="/" aria-label="DoLabst Startseite"><img class="l-h" src="/logo/dolabst-logo-hell.svg" alt="DoLabst" style="width:auto;height:44px"><img class="l-d" src="/logo/dolabst-logo-dunkel.svg" alt="DoLabst" style="width:auto;height:44px"></a><nav><a href="/#web">Website</a><a href="/#apps">Apps</a><a href="/#kontakt">Kontakt</a></nav></>
+}</div></header>
+<main class="breite">
+<slot />
+</main>
+<footer class="fuss"><div class="breite">{app
+  ? <><a class="dl" href="/" aria-label="DoLabst"><img class="l-h" src="/logo/dolabst-logo-hell.svg" alt="DoLabst" width="130" height="64"><img class="l-d" src="/logo/dolabst-logo-dunkel.svg" alt="DoLabst" width="130" height="64"></a><span>© 2026 DoLabst</span><a href="/impressum/">{de ? 'Impressum' : 'Legal notice'}</a><a href="/datenschutz/">Datenschutz</a><a href={`mailto:${mail}`}>{mail}</a></>
+  : <><span>© 2026 DoLabst</span><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="/privacy/">App-Datenschutz</a><a href="/briefing/">Kundenbereich</a><a href="mailto:kontakt@dolabst.de">kontakt@dolabst.de</a></>
+}</div></footer>
+</body>
+</html>

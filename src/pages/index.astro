@@ -1,0 +1,23 @@
+---
+// Startseite. Inhalt und Aussehen kommen aus dem freigegebenen Entwurf „Klar“:
+//   node werkzeuge/startseite-uebernehmen.mjs <entwurf.html>
+// schreibt src/inhalte/startseite.html und src/styles/start.css neu.
+import Kopfdaten from '../components/Kopfdaten.astro';
+import inhalt from '../inhalte/startseite.html?raw';
+import css from '../styles/start.css?raw';
+---
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoLabst – Website &amp; App nach deinen Vorgaben</title>
+<meta name="description" content="DoLabst aus Münster: Websites und Apps nach deinen Vorgaben. Persönlich, durchdacht, ohne Tracker.">
+<Kopfdaten />
+<style is:inline set:html={css}></style>
+<style is:inline>/* Ergänzung zum Entwurf: schräges iPhone darf auf dem Handy nicht seitlich überstehen */ .hero{overflow-x:clip}</style>
+</head>
+<body>
+<Fragment set:html={inhalt} />
+</body>
+</html>
