@@ -21,13 +21,17 @@ import extra from '../styles/start-extra.css?raw';
 <body>
 <Fragment set:html={inhalt} />
 <script is:inline>{
-// Schritte in „Deine Website“ nacheinander einblenden, sobald sie ins Bild kommen
+// Schritte in „Deine Website“ einzeln einblenden, sobald der jeweilige Schritt gut sichtbar ist
 const ol = document.querySelector('ol.steps');
 if (ol && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  ol.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i));
+  const li = [...ol.querySelectorAll('li')];
   ol.classList.add('zeigen');
-  const beob = new IntersectionObserver(e => { if (e[0].isIntersecting) { ol.classList.add('da'); beob.disconnect(); } }, { threshold: .25 });
-  beob.observe(ol);
+  const beob = new IntersectionObserver(eintraege => {
+    for (const e of eintraege) if (e.isIntersecting) { e.target.classList.add('da'); beob.unobserve(e.target); }
+    const n = li.filter(x => x.classList.contains('da')).length;
+    ol.style.setProperty('--linie', n < 2 ? 0 : (n - 1) / (li.length - 1));
+  }, { rootMargin: '0px 0px -22% 0px', threshold: .6 });
+  li.forEach(x => beob.observe(x));
 }
 }</script>
 </body>

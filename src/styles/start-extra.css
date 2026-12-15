@@ -1,13 +1,11 @@
 /* Ergänzungen zur Startseite, die nicht aus dem Entwurf kommen. */
 /* Schräges iPhone darf auf dem Handy nicht seitlich überstehen */
 .hero{overflow-x:clip}
-/* „Deine Website“: die vier Schritte kommen beim Scrollen nacheinander herein (Theo, 15.12.) */
+/* „Deine Website“: die vier Schritte erscheinen einzeln, während man scrollt (Theo, 15.12.: ruhig, nicht zu schnell) */
 ol.steps{position:relative}
-ol.steps.zeigen::after{content:"";position:absolute;left:37px;top:38px;bottom:38px;width:2px;background:currentColor;opacity:.35;transform-origin:top;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.7,.2,1) .2s;z-index:0}
-ol.steps.zeigen.da::after{transform:scaleY(1)}
-ol.steps.zeigen li{position:relative;z-index:1;animation:none;opacity:0;transform:translateX(-56px) scale(.96);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1.15),background-color .4s;transition-delay:calc(var(--i)*190ms)}
-ol.steps.zeigen li::before{transform:scale(.3);transition:transform .55s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i)*190ms + 180ms)}
-ol.steps.zeigen.da li{opacity:1;transform:none}
-ol.steps.zeigen.da li::before{transform:none}
-ol.steps.zeigen li:hover{transform:translateX(6px);background:rgba(255,255,255,.2)}
+ol.steps.zeigen::after{content:"";position:absolute;left:37px;top:38px;bottom:38px;width:2px;background:currentColor;opacity:.35;transform-origin:top;transform:scaleY(var(--linie,0));transition:transform 1.4s cubic-bezier(.25,.6,.25,1);z-index:0}
+ol.steps.zeigen li{position:relative;z-index:1;animation:none;opacity:0;transform:translateX(-48px);transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.7,.2,1),background-color .4s}
+ol.steps.zeigen li::before{transform:scale(.4);transition:transform .9s cubic-bezier(.3,1.5,.5,1) .5s}
+ol.steps.zeigen li.da{opacity:1;transform:none}
+ol.steps.zeigen li.da::before{transform:none}
 @media(prefers-reduced-motion:reduce){ol.steps.zeigen li,ol.steps.zeigen li::before,ol.steps.zeigen::after{opacity:1;transform:none;transition:none}}
