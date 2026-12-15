@@ -78,6 +78,40 @@ addEventListener('resize', () => { messen(); zeichnen(); });
 messen(); zeichnen();
 if (document.fonts) document.fonts.ready.then(() => { messen(); zeichnen(); });
 
+
+/* ---------- Sanftes Scrollen zu Abschnitten (Menü, Logo, Knöpfe) ---------- */
+// Statt hart zu springen gleitet die Seite zum Ziel: ruhiger Start, ruhiges Ende, Dauer je nach Strecke.
+function gleiten(zielY, fertig) {
+  const start = scrollY, weg = zielY - start;
+  if (ruhig || Math.abs(weg) < 2) { scrollTo(0, zielY); fertig?.(); return; }
+  const dauer = Math.min(1400, Math.max(550, Math.abs(weg) * .45)), t0 = performance.now();
+  const kurve = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+  let abbruch = false; const stopp = () => { abbruch = true; };
+  addEventListener('wheel', stopp, { passive: true, once: true }); addEventListener('touchstart', stopp, { passive: true, once: true });
+  const schritt = jetzt => {
+    if (abbruch) return;
+    const t = Math.min(1, (jetzt - t0) / dauer);
+    scrollTo(0, start + weg * kurve(t));
+    if (t < 1) requestAnimationFrame(schritt); else { removeEventListener('wheel', stopp); removeEventListener('touchstart', stopp); fertig?.(); }
+  };
+  requestAnimationFrame(schritt);
+}
+function zuAbschnitt(id, fertig) {
+  if (!id) { gleiten(0, fertig); history.replaceState(null, '', location.pathname + location.search); return; }
+  const el = document.getElementById(id); if (!el) return;
+  const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  gleiten(Math.max(0, el.getBoundingClientRect().top + scrollY - pad + 1), fertig);
+  history.replaceState(null, '', '#' + id);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  const h = a.getAttribute('href');
+  if (h === '/' && location.pathname === '/') { e.preventDefault(); zuAbschnitt(''); return; }   // Logo: sanft nach oben
+  if (h.startsWith('#') && h.length > 1 && document.getElementById(h.slice(1))) {
+    e.preventDefault(); zuAbschnitt(h.slice(1), () => { const z = document.getElementById(h.slice(1)); z.setAttribute('tabindex', '-1'); z.focus({ preventScroll: true }); });
+  }
+});
+
 /* ---------- 3. Website als App (PWA) ---------- */
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 const knopf = $('#installieren'), hilfe = $('#pwa-hilfe');
@@ -146,11 +180,9 @@ if (f) {
   $$('[data-art]').forEach(a => a.addEventListener('click', () => vormerken(a.dataset.art)));
   const start = $('#start');
   $('.deine-app')?.addEventListener('click', ev => {
-    ev.preventDefault(); vormerken('Smartphone-App');
-    start.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' });
-    history.replaceState(null, '', '#start');
-    start.classList.remove('da-ziel'); setTimeout(() => start.classList.add('da-ziel'), ruhig ? 0 : 650);
-    setTimeout(() => $('#name')?.focus({ preventScroll: true }), ruhig ? 0 : 900);
+    ev.preventDefault(); ev.stopPropagation(); vormerken('Smartphone-App');
+    start.classList.remove('da-ziel');
+    zuAbschnitt('start', () => { start.classList.add('da-ziel'); $('#name')?.focus({ preventScroll: true }); });
   });
 
   // --- Feldprüfung ---
