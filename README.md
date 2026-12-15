@@ -18,7 +18,8 @@ und bricht bei jeder Abweichung ab – auch bei der Veröffentlichung über GitH
 | Rechtstexte (Markdown) | `src/inhalte/*.md` |
 | Datenschutzerklärung der Website | `src/inhalte/datenschutz.html` → `/datenschutz/` |
 | Apps und Kundenbereiche | `src/lib/daten.ts` (Anleitung als Kommentar) |
-| Fragebogen im Kundenbereich (eine Vorlage für alle) | `src/lib/fragebogen.ts`, `src/skripte/fragebogen.js`, `src/styles/fragebogen.css` → `/briefing/<code>/fragebogen/` |
+| Fragebogen im Kundenbereich (eine Vorlage für alle) | `src/lib/fragebogen.ts`, `src/skripte/fragebogen.js`, `src/styles/fragebogen.css` → `/kunde/<code>/fragebogen/` |
+| Kundenbereich je Kunde (Entwürfe + Fragebogen) | `/kunde/<code>/`, Code mit `node werkzeuge/kundencode.mjs "Name"`, Entwürfe in `public/kunde/<code>/` |
 | Bilder, Logo, Kundenentwürfe | `public/` |
 
 Startseite aus einem neuen Entwurf übernehmen: `node werkzeuge/startseite-uebernehmen.mjs <entwurf.html>`. Achtung: Das überschreibt die seit Entwurf v10 direkt in `src/inhalte/startseite.html` gemachte Beispiel-Kundenseite im Startbild (Klassen `k-…`); eigene Ergänzungen stehen in `src/styles/start-extra.css`.

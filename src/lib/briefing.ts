@@ -1,5 +1,5 @@
 // Kundenbereich: Zugangsseite und Startseite je Kunde.
-// Adressen /briefing/ und /briefing/<code>/ bleiben, damit verschickte Links weiter funktionieren.
+// Neu: /kunde/ und /kunde/<code>/. Alte Adressen /briefing/ und /briefing/<code>/ bleiben, damit verschickte Links weiter funktionieren.
 import type { Briefing } from './daten';
 import { esc } from './markdown';
 import { fragebogenLink } from './fragebogen';
@@ -32,11 +32,13 @@ form.addEventListener('submit', async e => {
   const code = feld.value.trim().toLowerCase().replace(/\\s+/g, '');
   if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(code)) { hinweis.textContent = 'Bitte gib deinen Zugangscode ein.'; return; }
   hinweis.textContent = 'Einen Moment …';
-  const ziel = '/briefing/' + code + '/';
-  try {
-    const antwort = await fetch(ziel, { method: 'HEAD', cache: 'no-store' });
-    if (antwort.ok) { location.href = ziel; return; }
-  } catch (err) {}
+  for (const ort of ['/kunde/', '/briefing/']) {
+    const ziel = ort + code + '/';
+    try {
+      const antwort = await fetch(ziel, { method: 'HEAD', cache: 'no-store' });
+      if (antwort.ok) { location.href = ziel; return; }
+    } catch (err) {}
+  }
   hinweis.textContent = 'Diesen Code kennen wir nicht. Bitte prüf die Schreibweise.';
 });
 </script>`;

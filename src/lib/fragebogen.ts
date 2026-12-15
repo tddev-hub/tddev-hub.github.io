@@ -1,7 +1,7 @@
 // Fragebogen (Schritt 3 im Ablauf): eine Vorlage für alle Kunden, gefüllt aus src/lib/daten.ts.
-// Seite: src/pages/briefing/[code]/fragebogen/index.astro → dolabst.de/briefing/<code>/fragebogen/
+// Seite: src/pages/kunde/[code]/fragebogen/index.astro → dolabst.de/kunde/<code>/fragebogen/ (alte Kunden: /briefing/…)
 // Ablauf im Browser: src/skripte/fragebogen.js, Aussehen: src/styles/fragebogen.css
-import type { Briefing, Fragebogen } from './daten';
+import { kundenPfad, type Briefing, type Fragebogen } from './daten';
 
 // Versand der Antworten.
 // Solange `ziel` leer ist, öffnet „Absenden“ eine fertige Mail an kontakt@dolabst.de (wie das Kontaktformular).
@@ -26,6 +26,7 @@ export function fragebogenDaten(b: Briefing & { fragebogen: Fragebogen }) {
   const nurApp = auftrag.length > 0 && auftrag.every(a => a === 'Smartphone-App');
   return {
     code: b.code,
+    pfad: kundenPfad(b),
     kunde: b.kunde,
     vorname: v.vorname || b.anrede.replace(/^Hallo\s+/, ''),
     auftrag,
@@ -41,7 +42,7 @@ export function fragebogenDaten(b: Briefing & { fragebogen: Fragebogen }) {
     domain: v.domain,
     beispiel: !!f.beispiel,
     stile: b.entwuerfe.map(([nr, name, datei, vorschau], i) => ({
-      id: String.fromCharCode(97 + i), nr, name, link: `/briefing/${b.code}/${datei}`,
+      id: String.fromCharCode(97 + i), nr, name, link: kundenPfad(b) + datei,
       text: vorschau?.text || '', farben: vorschau?.farben || null,
     })),
     kontakt: KONTAKT,

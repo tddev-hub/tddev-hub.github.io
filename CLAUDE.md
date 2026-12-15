@@ -18,9 +18,10 @@ Nach jeder Sitzung `kunden/<kunde>/NOTIZEN.md` aktualisieren, damit der Stand ni
 5. **Umsetzung:** Kopie der Vorlage, auf eigenem Branch, lokale Vorschau mit `npm run dev`.
 
 ## Kundenbereich auf dolabst.de
-- Entwürfe und Fragebogen für Kunden liegen unter `dolabst.de/briefing/<code>/` (Code `vorname-xxxxxx`, 6 Zeichen a–z/2–9). Seiten sind nicht verlinkt, noindex/nofollow.
+- Jeder Kunde bekommt einen Link: `dolabst.de/kunde/<code>/` (Entwürfe + Fragebogen unter `…/fragebogen/`). Code = Name der Firma oder Person + 6 Zufallszeichen, erzeugen mit `node werkzeuge/kundencode.mjs "Name"`. Seiten sind nicht verlinkt, noindex/nofollow.
+- Alte Kunden bleiben unter `dolabst.de/briefing/<code>/` (`ort: 'briefing'` in `src/lib/daten.ts`).
 - Neuer Kunde = Ordner anlegen, Eintrag ergänzen, bauen, Branch + PR, Merge erst nach meinem Okay.
-- Bestehend: Testkunde `test-atelier-mira` (Beispieldaten). `testkunde-entfernt` (Testkundin) ist nur Testkundin, Firma endet 31.12.2026, nicht als Referenz zeigen.
+- Bestehend: Testkunde `atelier-mira-hc9hvc` (Beispieldaten, alte Adresse /briefing/test-atelier-mira/ leitet weiter). `testkunde-entfernt` (Testkundin) ist nur Testkundin, Firma endet 31.12.2026, nicht als Referenz zeigen.
 
 ## Regeln für Inhalte und Rechtliches
 - Keine erfundenen Inhalte, Testimonials oder Rechtstexte. Beispieldaten immer sichtbar als Beispiel kennzeichnen.
