@@ -85,7 +85,7 @@ for (const datei of alle.filter(p => p.endsWith('.html'))) {
   const h = readFileSync(datei, 'utf8'), rel = datei.slice(dist.length);
   for (const m of h.matchAll(/<(?:script|img|link|iframe|source|video|audio)\b[^>]*\b(?:src|href)="(https?:)?\/\/[^"]*"/g)) fehlt(`/${rel}: externe Einbindung ${m[0]}`);
   if (/@import|fonts\.googleapis|fonts\.gstatic|url\(\s*['"]?https?:/.test(h)) fehlt(`/${rel}: externe Schrift/Stylesheet`);
-  if (rel.startsWith('briefing/') && rel.split('/').length > 2 && !rel.endsWith('index.html')) continue; // Kundenentwürfe unverändert
+  if (/^(briefing|kunde)[\\/]/.test(rel) && rel.split(/[\\/]/).length > 2 && !rel.endsWith('index.html')) continue; // Kundenentwürfe unverändert
   for (const l of links(h)) {
     if (!l.startsWith('/') || l.startsWith('//')) continue;
     const p = l.split('#')[0].split('?')[0];

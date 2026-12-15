@@ -3,7 +3,7 @@
 // App-Seiten (FullOut, RIVET, WakeDeal, Privacy) und der Kundenbereich werden bewusst NICHT angefasst.
 const STAND = 'dolabst-v1';
 const VORAB = ['/', '/impressum/', '/datenschutz/', '/manifest.webmanifest', '/app/icon-192.png', '/logo/dolabst-logo-hell.svg', '/logo/dolabst-logo-dunkel.svg', '/logo/dolabst-zeichen-hell.svg', '/fullout/symbol.png', '/rivet/symbol.png', '/wakedeal/symbol.svg'];
-const AUSGENOMMEN = /^\/(fullout|rivet|wakedeal|privacy|briefing)\//;
+const AUSGENOMMEN = /^\/(fullout|rivet|wakedeal|privacy|briefing|kunde)\//;
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(STAND).then(c => c.addAll(VORAB)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

@@ -1,39 +1,10 @@
 ---
-// Fragebogen je Kunde: dolabst.de/briefing/<code>/fragebogen/ (nur Kunden mit `fragebogen: { … }` in src/lib/daten.ts)
-import Kopfdaten from '../../../../components/Kopfdaten.astro';
+// Fragebogen alter Kunden: dolabst.de/briefing/<code>/fragebogen/ (nur Einträge mit ort: 'briefing' in src/lib/daten.ts)
+import FragebogenSeite from '../../../../components/FragebogenSeite.astro';
 import { BRIEFINGS } from '../../../../lib/daten';
-import { hatVorlage, fragebogenDaten, alsJson } from '../../../../lib/fragebogen';
-import tokens from '../../../../styles/tokens.css?raw';
-import css from '../../../../styles/fragebogen.css?raw';
-import skript from '../../../../skripte/fragebogen.js?raw';
+import { hatVorlage } from '../../../../lib/fragebogen';
 export function getStaticPaths() {
-  return BRIEFINGS.filter(hatVorlage).map(b => ({ params: { code: b.code }, props: { b } }));
+  return BRIEFINGS.filter(b => b.ort === 'briefing').filter(hatVorlage).map(b => ({ params: { code: b.code }, props: { b } }));
 }
-const { b } = Astro.props;
-const d = fragebogenDaten(b);
-const was = d.nurApp ? 'App' : 'Website';
 ---
-<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{`Fragebogen – ${b.kunde}`}</title>
-<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="light dark">
-<Kopfdaten />
-<style is:inline set:html={tokens}></style>
-<style is:inline set:html={css}></style>
-</head>
-<body>
-{d.beispiel && <p class="beispiel-band">Testkunde: Alle Angaben sind Beispieldaten zum Ausprobieren.</p>}
-<div class="top"><div class="in"><a class="zurueck" href={`/briefing/${b.code}/`}>← Kundenbereich</a><span id="count"></span></div><div class="bar"><i id="bar"></i></div></div>
-<main id="app">
-  <noscript><p>Der Fragebogen braucht JavaScript. Alternativ schreib uns einfach an <a href={`mailto:${d.kontakt.mail}`}>{d.kontakt.mail}</a>.</p></noscript>
-  <p class="muted">{`Fragebogen für deine ${was} wird geladen …`}</p>
-</main>
-<div class="nav"><div class="in"><button class="btn ghost" id="back" type="button">Zurück</button><button class="btn" id="next" type="button">Los geht's</button></div></div>
-<script type="application/json" id="fb-daten" set:html={alsJson(d)}></script>
-<script is:inline set:html={skript}></script>
-</body>
-</html>
+<FragebogenSeite b={Astro.props.b} />
