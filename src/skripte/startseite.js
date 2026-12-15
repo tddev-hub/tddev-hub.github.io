@@ -106,7 +106,7 @@ function zuAbschnitt(id, fertig) {
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
   const h = a.getAttribute('href');
-  if (h === '/' && location.pathname === '/') { e.preventDefault(); zuAbschnitt(''); return; }   // Logo: sanft nach oben
+  if (h === '/' && hero) { e.preventDefault(); zuAbschnitt(''); return; }   // Logo: sanft nach oben
   if (h.startsWith('#') && h.length > 1 && document.getElementById(h.slice(1))) {
     e.preventDefault(); zuAbschnitt(h.slice(1), () => { const z = document.getElementById(h.slice(1)); z.setAttribute('tabindex', '-1'); z.focus({ preventScroll: true }); });
   }
