@@ -42,6 +42,10 @@ if (ol && !ruhig) ol.classList.add('zeigen');
 const box = $('.web-band .gets-box'), haken = box ? [...box.querySelectorAll('li')] : [];
 if (box && !ruhig) box.classList.add('anim');
 const wz = $('.ms-wz');
+// Alle übrigen Einblendungen (Überschriften, Karten, Formular): Fortschritt = Position beim Scrollen, rückwärts baut sich alles zurück
+const einbl = ruhig ? [] : $$('.rv').filter(x => !x.closest('.hero, ol.steps') && !x.classList.contains('gets-box'));
+einbl.forEach(x => x.classList.add('rs'));
+const pwaIcon = $('.pwa-icon'), pwaDemo = $('.pwa-demo');
 function scrollZeichnen() {
   const h = innerHeight;
   if (ol && !ruhig) {
@@ -57,6 +61,11 @@ function scrollZeichnen() {
     haken.forEach(li => li.style.setProperty('--p', glatt(klemm((h * .8 - li.getBoundingClientRect().top) / (h * .16)))));
     const note = box.querySelector('.gets-note');
     if (note) note.style.setProperty('--p', glatt(klemm((h * .85 - note.getBoundingClientRect().top) / (h * .15))));
+  }
+  for (const x of einbl) x.style.setProperty('--p', glatt(klemm((h * .97 - x.getBoundingClientRect().top) / (h * .22))));
+  if (pwaIcon && !ruhig) {   // Symbol „landet“ auf dem Home-Bildschirm, während man zum App-Bereich scrollt
+    const q = klemm((h * .7 - pwaDemo.getBoundingClientRect().top) / (h * .25));
+    pwaIcon.style.setProperty('--ip', q < 1 ? glatt(q) * 1.08 : 1);
   }
   if (wz && !ruhig) wz.style.setProperty('--wz-y', (Math.min(Math.max(0, scrollY - strecke), h) * .08) + 'px');
 }
@@ -93,21 +102,19 @@ knopf?.addEventListener('click', async () => {
 const f = $('#f'), msg = $('#msg');
 if (f) {
   // Branchen mit passenden Vorschlägen für „Ich möchte …“
-  const BRANCHEN = {
-    'Creator & Influencer': { was: 'z. B. Reels über vegane Küche', w: ['Kooperationen zeigen', 'ein Media-Kit anbieten', 'meine Links bündeln', 'Merch verkaufen', 'einen Newsletter starten'] },
-    'Handwerk': { was: 'z. B. Tischlerei für Einbaumöbel', w: ['Leistungen zeigen', 'Projektfotos zeigen', 'Angebote anfragen lassen', 'mein Einsatzgebiet zeigen'] },
-    'Gastronomie': { was: 'z. B. Café mit Frühstück', w: ['die Speisekarte zeigen', 'Öffnungszeiten zeigen', 'Tische reservieren lassen', 'Events ankündigen', 'Gutscheine verkaufen'] },
-    'Gesundheit & Therapie': { was: 'z. B. Praxis für Physiotherapie', w: ['Termine online buchen lassen', 'Leistungen erklären', 'das Team vorstellen', 'Anfahrt und Zeiten zeigen'] },
-    'Beauty & Wellness': { was: 'z. B. Kosmetikstudio', w: ['Termine online buchen lassen', 'eine Preisliste zeigen', 'Arbeiten in einer Galerie zeigen', 'Gutscheine verkaufen'] },
-    'Sport & Coaching': { was: 'z. B. Yogakurse und Personal Training', w: ['Kurse und Termine zeigen', 'online buchen lassen', 'Pakete verkaufen', 'Tipps im Blog teilen'] },
-    'Kunst, Design & Foto': { was: 'z. B. Hochzeitsfotografie', w: ['ein Portfolio zeigen', 'Werke verkaufen', 'Ausstellungen ankündigen', 'Aufträge anfragen lassen'] },
-    'Handel & Shop': { was: 'z. B. Laden für Wohnaccessoires', w: ['einen Onlineshop', 'das Sortiment zeigen', 'Öffnungszeiten zeigen', 'Click & Collect anbieten'] },
-    'Beratung & Dienstleistung': { was: 'z. B. Steuerberatung für Selbstständige', w: ['Leistungen erklären', 'Termine vereinbaren lassen', 'Fachartikel teilen', 'echte Kundenstimmen zeigen'] },
-    'Verein & Initiative': { was: 'z. B. Sportverein mit Jugendabteilung', w: ['Termine und Neuigkeiten teilen', 'Mitglieder gewinnen', 'Spenden sammeln', 'einen internen Bereich'] },
-    'Andere': { was: 'Ein Satz reicht', w: ['Termine anbieten', 'ein Portfolio zeigen', 'etwas verkaufen', 'einen Blog schreiben'] },
+  const BRANCHEN = {   // je Branche drei klare Punkte für „Wichtig ist mir …“
+    'Creator & Influencer': { was: 'z. B. Reels über vegane Küche', w: ['Kooperationen zeigen', 'alle Links an einem Ort', 'Merch oder Produkte'] },
+    'Handwerk': { was: 'z. B. Tischlerei für Einbaumöbel', w: ['Leistungen zeigen', 'Fotos meiner Arbeiten', 'Anfragen bekommen'] },
+    'Gastronomie': { was: 'z. B. Café mit Frühstück', w: ['Speisekarte', 'Öffnungszeiten', 'Tischreservierung'] },
+    'Gesundheit & Therapie': { was: 'z. B. Praxis für Physiotherapie', w: ['Termine online buchen', 'Leistungen erklären', 'Team vorstellen'] },
+    'Beauty & Wellness': { was: 'z. B. Kosmetikstudio', w: ['Termine online buchen', 'Preisliste', 'Bildergalerie'] },
+    'Sport & Coaching': { was: 'z. B. Yogakurse und Personal Training', w: ['Kurse und Termine', 'online buchen', 'Angebote und Pakete'] },
+    'Kunst, Design & Foto': { was: 'z. B. Hochzeitsfotografie', w: ['Portfolio', 'Werke verkaufen', 'Aufträge bekommen'] },
+    'Handel & Shop': { was: 'z. B. Laden für Wohnaccessoires', w: ['Onlineshop', 'Sortiment zeigen', 'Öffnungszeiten'] },
+    'Beratung & Dienstleistung': { was: 'z. B. Steuerberatung für Selbstständige', w: ['Leistungen erklären', 'Termine vereinbaren', 'Vertrauen aufbauen'] },
+    'Verein & Initiative': { was: 'z. B. Sportverein mit Jugendabteilung', w: ['Termine und Neuigkeiten', 'Mitglieder gewinnen', 'Spenden sammeln'] },
+    'Andere': { was: 'Ein Satz reicht', w: ['Angebot vorstellen', 'Termine buchen', 'Bilder zeigen'] },
   };
-  const IMMER = ['mich und mein Angebot vorstellen', 'mehr Anfragen bekommen', 'Inhalte selbst ändern'];
-  const APP = ['Push-Mitteilungen senden', 'einen Login für Kunden', 'offline nutzbar sein'];
   const chip = (name, v, typ = 'checkbox') => `<label><input type="${typ}" name="${name}" value="${v}"><span>${v}</span></label>`;
   const branche = $('#branche'), wuensche = $('#wuensche'), was = $('#was');
   branche.innerHTML = Object.keys(BRANCHEN).map(b => chip('branche', b, 'radio')).join('');
@@ -115,16 +122,15 @@ if (f) {
   function wuenscheZeigen() {
     const alt = new Set(gewaehlt('w'));
     const b = gewaehlt('branche')[0], art = gewaehlt('art');
-    const app = art.includes('Smartphone-App') || art.includes('Website als App');
-    const liste = [...new Set([...(b ? BRANCHEN[b].w : []), ...IMMER, ...(app ? APP : []), ...(b ? [] : BRANCHEN.Andere.w), ...alt])];
+    const liste = [...new Set([...BRANCHEN[b || 'Andere'].w, 'Inhalte selbst ändern', ...(art.includes('Redesign') ? ['bisherige Inhalte übernehmen'] : []), ...alt])];
     wuensche.innerHTML = liste.map(v => chip('w', v)).join('');
     wuensche.querySelectorAll('input').forEach(i => { i.checked = alt.has(i.value); });
     was.placeholder = b ? BRANCHEN[b].was : 'Ein Satz reicht';
     $('#branche-sonst-w').hidden = b !== 'Andere';
-    $('#art-sonst-w').hidden = !art.includes('Sonstiges');
+    const erste = $('#links input');   // Bei „Website erneuern“ zuerst nach der jetzigen Seite fragen
+    if (erste) erste.placeholder = art.includes('Redesign') ? 'Adresse deiner jetzigen Website' : 'z. B. instagram.com/deinname oder @deinname';
   }
   f.addEventListener('change', e => { if (['art', 'branche'].includes(e.target.name)) wuenscheZeigen(); });
-  wuenscheZeigen();
 
   // Andere Stellen der Seite können eine Auswahl vormerken (z. B. „Deine App“ im iPhone)
   const vormerken = art => { const i = f.querySelector(`input[name="art"][value="${art}"]`); if (i && !i.checked) { i.checked = true; wuenscheZeigen(); } };
@@ -237,12 +243,68 @@ if (f) {
   links.addEventListener('click', e => { if (e.target.matches('.link-weg')) { e.target.closest('.link-zeile').remove(); mehrZeigen(); links.querySelector('input:last-of-type')?.focus(); } });
   mehr.addEventListener('click', () => linkZeile(true));
   linkZeile(false);
+  wuenscheZeigen();
 
-  // --- Unsichtbarer Spamschutz (kein Captcha-Dienst): verstecktes Feld + echte Bedienung ---
+  // --- Versand ---
+  // Echtes Formular: Cloudflare Worker (worker/anfrage.js) + Turnstile + Resend.
+  // Solange hier nichts eingetragen ist, öffnet das Formular wie bisher eine fertige Mail (mailto).
+  const FORMULAR = {
+    ziel: '',        // Adresse des Workers, z. B. 'https://anfrage.dolabst.de'
+    turnstile: '',   // Turnstile „Site Key“ (öffentlich), z. B. '0x4AAAAAAA…'
+  };
+  const echt = !!(FORMULAR.ziel && FORMULAR.turnstile);
+  let token = '', tsId = null;
+  if (echt) {
+    $('#ok-text').innerHTML = 'Deine Anfrage wird verschlüsselt an uns gesendet. Zum Schutz vor Spam prüft Cloudflare Turnstile kurz im Hintergrund, ob ein Mensch schreibt. <a href="/datenschutz/">Datenschutz</a>';
+    // Turnstile erst laden, wenn jemand das Formular wirklich benutzt (nicht schon beim Seitenaufruf)
+    const laden = () => {
+      window.dlTs = () => { tsId = turnstile.render('#ts', { sitekey: FORMULAR.turnstile, appearance: 'interaction-only', language: 'de',
+        callback: t => { token = t; }, 'expired-callback': () => { token = ''; }, 'error-callback': () => { token = ''; } }); };
+      const sc = document.createElement('script');
+      sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=dlTs'; sc.async = true;
+      document.head.append(sc);
+    };
+    f.addEventListener('focusin', laden, { once: true });
+  }
+
+  // Unsichtbarer Zusatzschutz: verstecktes Feld + echte Bedienung
   let mensch = false;
   ['pointerdown', 'keydown', 'touchstart'].forEach(t => f.addEventListener(t, () => { mensch = true; }, { passive: true, once: true }));
 
-  f.addEventListener('submit', e => {
+  // Angaben sammeln: dieselbe Form, die der Worker erwartet
+  function daten() {
+    const v = id => $('#' + id).value.trim();
+    let br = gewaehlt('branche')[0] || ''; if (br === 'Andere' && v('branche-sonst')) br = v('branche-sonst');
+    return { name: v('name').replace(/\s+/g, ' '), mail: v('mail'), art: gewaehlt('art'), branche: br, was: v('was'),
+      links: [...links.querySelectorAll('input')].filter(i => i.dataset.url).map(i => [linkPruefen(i.value).art, i.dataset.url]),
+      wuensche: gewaehlt('w'), noch: v('noch') };
+  }
+  // Gleicher Aufbau wie im Worker: oben lesbar, unten als Vorlage für den Fragebogen (Schritt 2)
+  function mailText(d) {
+    const web = d.links.find(l => l[0] === 'Website');
+    return `Name: ${d.name}
+E-Mail: ${d.mail}
+Auftrag: ${d.art.join(', ') || '-'}
+Branche: ${d.branche || '-'}
+Was ich mache: ${d.was || '-'}
+Links:
+${d.links.map(l => `- ${l[0]}: ${l[1]}`).join('\n') || '-'}
+Wichtig ist mir: ${d.wuensche.join(', ') || '-'}
+Sonst noch: ${d.noch || '-'}
+
+--- Vorlage für den Fragebogen (Schritt 2) ---
+vorname:${JSON.stringify(d.name.split(' ')[0])},
+auftrag:${JSON.stringify(d.art.join(', '))},
+branche:${JSON.stringify(d.branche)},
+gefunden:${JSON.stringify(d.was)},
+ziele:${JSON.stringify(d.wuensche)},
+links:${JSON.stringify(d.links)},
+domain:${JSON.stringify(web ? new URL(web[1]).hostname.replace(/^www\./, '') : '')}`;
+  }
+  const perMail = d => 'mailto:kontakt@dolabst.de?subject=' + encodeURIComponent('Projektanfrage: ' + d.name) + '&body=' + encodeURIComponent(mailText(d));
+
+  const knopfS = $('#senden');
+  f.addEventListener('submit', async e => {
     e.preventDefault();
     const ok = [pruefeName(), pruefeMail(), ...[...links.children].map(z => zeilePruefen(z, true))];
     if (ok.includes(false)) {
@@ -251,21 +313,22 @@ if (f) {
       return;
     }
     if ($('#firma-web').value || !mensch) { msg.textContent = 'Danke!'; return; } // Bots: still ignorieren
-    const v = id => $('#' + id).value.trim();
-    const art = gewaehlt('art').map(a => a === 'Sonstiges' && v('art-sonst') ? 'Sonstiges: ' + v('art-sonst') : a).join(', ');
-    let br = gewaehlt('branche')[0] || ''; if (br === 'Andere' && v('branche-sonst')) br = v('branche-sonst');
-    const lk = [...links.querySelectorAll('input')].filter(i => i.dataset.url).map(i => `- ${linkPruefen(i.value).art}: ${i.dataset.url}`).join('\n');
-    const text = `Name: ${v('name').replace(/\s+/g, ' ')}
-E-Mail: ${v('mail')}
-Ich möchte: ${art || '-'}
-Branche: ${br || '-'}
-Was ich mache: ${v('was') || '-'}
-Links:
-${lk || '-'}
-Wünsche: ${gewaehlt('w').join(', ') || '-'}
-Sonst noch: ${v('noch') || '-'}`;
-    location.href = 'mailto:kontakt@dolabst.de?subject=' + encodeURIComponent('Projektanfrage: ' + v('name')) + '&body=' + encodeURIComponent(text);
-    msg.textContent = 'Dein Mailprogramm öffnet sich. Falls nicht: Schreib direkt an kontakt@dolabst.de.';
+    const d = daten();
+    if (!echt) {
+      location.href = perMail(d);
+      msg.textContent = 'Dein Mailprogramm öffnet sich. Falls nicht: Schreib direkt an kontakt@dolabst.de.';
+      return;
+    }
+    if (!token) { msg.textContent = 'Einen Moment, die Spam-Prüfung läuft noch. Bitte gleich noch einmal senden.'; return; }
+    knopfS.disabled = true; msg.textContent = 'Wird gesendet …';
+    try {
+      const a = await fetch(FORMULAR.ziel, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, token, hp: $('#firma-web').value }) });
+      if (!a.ok) throw new Error(String(a.status));
+      f.innerHTML = `<div class="danke"><span class="danke-haken" aria-hidden="true"></span><h3>Danke, ${d.name.split(' ')[0].replace(/[<>&"]/g, '')}!</h3><p>Deine Anfrage ist bei uns angekommen. Wir melden uns in den nächsten Tagen bei dir.</p></div>`;
+    } catch {
+      knopfS.disabled = false; token = ''; if (window.turnstile && tsId !== null) turnstile.reset(tsId);
+      msg.innerHTML = `Das Senden hat gerade nicht geklappt. <a href="${perMail(d).replace(/"/g, '&quot;')}">Stattdessen per Mail senden</a>`;
+    }
   });
 }
 }

@@ -23,26 +23,26 @@
 <section class="band pwa-band" id="pwa"><div class="in cols">
   <div><p class="kicker rv">Neu: Website als App</p><h2 class="rv">Deine Website auf dem Home-Bildschirm.</h2><p class="lead rv">Ohne App Store: Deine Website lässt sich wie eine App installieren. Mit eigenem Symbol, im Vollbild und auch ohne Netz erreichbar.</p>
   <ul class="pwa-plus rv"><li>Eigenes Symbol</li><li>Startet im Vollbild</li><li>Lädt schnell, auch offline</li></ul>
-  <div class="btns rv"><button class="btn" type="button" id="installieren">DoLabst als App testen</button><a class="btn alt" href="#start" data-art="Website als App">Für meine Website anfragen</a></div>
+  <div class="btns rv"><button class="btn" type="button" id="installieren">DoLabst als App testen</button><a class="btn alt" href="#start" data-art="Neue Website">Für meine Website anfragen</a></div>
   <div class="pwa-hilfe" id="pwa-hilfe" role="status" hidden></div></div>
   <div class="pwa-demo rv" aria-hidden="true"><div class="pwa-phone"><div class="notch"></div><div class="pwa-screen"><div class="pwa-row"><i></i><i></i><i></i><i></i></div><div class="pwa-row"><i></i><span class="pwa-icon"><img src="/app/icon-192.png" alt="" width="62" height="62"><small>DoLabst</small></span><i></i><i></i></div><div class="pwa-row"><i></i><i></i><i></i><i></i></div></div></div></div>
 </div></section>
 <section class="band start-band" id="start"><div class="in cols">
   <div class="rv"><p class="badge">Kostenfrei, bis deine Website online ist</p><h2>Direkt starten</h2><p class="lead">Ohne Termin, ohne Vorbereitung. Erzähl kurz von dir, wir melden uns mit ersten Ideen.</p></div>
   <form class="form rv" id="f" novalidate>
-    <fieldset><legend>Was möchtest du?</legend><div class="chips" id="art"><label><input type="checkbox" name="art" value="Website"><span>Website</span></label><label><input type="checkbox" name="art" value="Website als App"><span>Website als App</span></label><label><input type="checkbox" name="art" value="Smartphone-App"><span>Smartphone-App</span></label><label><input type="checkbox" name="art" value="Sonstiges"><span>Sonstiges</span></label></div>
-    <div class="extra" id="art-sonst-w" hidden><input id="art-sonst" maxlength="120" placeholder="Was genau?" aria-label="Sonstiges, was genau?"></div></fieldset>
+    <fieldset><legend>Was dürfen wir für dich machen?</legend><div class="chips wahl" id="art"><label><input type="checkbox" name="art" value="Neue Website"><span><b>Neue Website</b><small>Ich habe noch keine</small></span></label><label><input type="checkbox" name="art" value="Redesign"><span><b>Website erneuern</b><small>Ich habe schon eine</small></span></label><label><input type="checkbox" name="art" value="Smartphone-App"><span><b>Smartphone-App</b><small>Für iPhone und iPad</small></span></label></div></fieldset>
     <label for="name">Name</label><input id="name" autocomplete="name" maxlength="80" required aria-describedby="name-f"><p class="feld-f" id="name-f"></p>
     <label for="mail">E-Mail</label><input id="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="mail-f"><p class="feld-f" id="mail-f"></p>
     <fieldset><legend>Branche</legend><div class="chips klein" id="branche"></div>
     <div class="extra" id="branche-sonst-w" hidden><input id="branche-sonst" maxlength="80" placeholder="Deine Branche" aria-label="Andere Branche"></div></fieldset>
     <label for="was">Was machst du genau? <span class="opt">optional</span></label><input id="was" maxlength="200" placeholder="Ein Satz reicht">
     <fieldset><legend>Instagram, Website oder Shop <span class="opt">optional</span></legend><div id="links"></div><button type="button" class="mehr" id="link-mehr" hidden>+ Weiteren Link hinzufügen</button></fieldset>
-    <fieldset><legend>Ich möchte …</legend><div class="chips klein" id="wuensche"></div></fieldset>
+    <fieldset><legend>Wichtig ist mir … <span class="opt">optional</span></legend><div class="chips klein" id="wuensche"></div></fieldset>
     <label for="noch">Sonst noch etwas? <span class="opt">optional</span></label><textarea id="noch" rows="3" maxlength="2000"></textarea>
     <div class="hp" aria-hidden="true"><label for="firma-web">Dieses Feld bitte leer lassen</label><input id="firma-web" name="firma-web" tabindex="-1" autocomplete="off"></div>
-    <p class="ok">Beim Senden öffnet sich dein Mailprogramm mit einer fertigen Mail an kontakt@dolabst.de. Es wird nichts über die Website gespeichert, kein Captcha-Dienst, keine Cookies. <a href="/datenschutz/">Datenschutz</a></p>
-    <button class="btn" type="submit">Anfrage per Mail senden</button>
+    <div id="ts" class="ts"></div>
+    <p class="ok" id="ok-text">Beim Senden öffnet sich dein Mailprogramm mit einer fertigen Mail an kontakt@dolabst.de. Es wird nichts über die Website gespeichert. <a href="/datenschutz/">Datenschutz</a></p>
+    <button class="btn" type="submit" id="senden">Anfrage senden</button>
     <p class="msg" id="msg" role="status"></p>
   </form>
 </div></section>

@@ -39,5 +39,5 @@ ${REFERENZEN.map(r => {
     ${r.url ? `<a class="ref-link" href="${esc(r.url)}"${extern ? ' target="_blank" rel="noopener"' : ''}>${esc(r.linkText || 'Ansehen')} ${extern ? '↗' : '→'}</a>` : ''}${r.seit ? `<span class="ref-seit">Online seit ${esc(r.seit)}</span>` : ''}</div>
   </article>`;
 }).join('\n')}
-  <a class="ref ref-frei rv" href="#start" data-art="Website"><span class="ref-plus" aria-hidden="true">+</span><h3>Dein Projekt</h3><p>Hier ist Platz für deine Website. Erzähl uns davon, der Start ist kostenfrei.</p><span class="ref-link">Anfrage starten →</span></a>
+  <a class="ref ref-frei rv" href="#start" data-art="Neue Website"><span class="ref-plus" aria-hidden="true">+</span><h3>Dein Projekt</h3><p>Hier ist Platz für deine Website. Erzähl uns davon, der Start ist kostenfrei.</p><span class="ref-link">Anfrage starten →</span></a>
 </div>`;
