@@ -1,0 +1,10 @@
+---
+// Fragebogen je Kunde: dolabst.de/kunde/<code>/fragebogen/ (nur Kunden mit `fragebogen: { … }` in src/lib/daten.ts)
+import FragebogenSeite from '../../../../components/FragebogenSeite.astro';
+import { BRIEFINGS } from '../../../../lib/daten';
+import { hatVorlage } from '../../../../lib/fragebogen';
+export function getStaticPaths() {
+  return BRIEFINGS.filter(b => !b.ort).filter(hatVorlage).map(b => ({ params: { code: b.code }, props: { b } }));
+}
+---
+<FragebogenSeite b={Astro.props.b} />
