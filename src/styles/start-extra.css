@@ -1,0 +1,73 @@
+/* Ergänzungen zur Startseite, die nicht aus dem Entwurf kommen. */
+/* Schräges iPhone darf auf dem Handy nicht seitlich überstehen */
+.hero{overflow-x:clip}
+/* „Deine Website“: die vier Schritte erscheinen einzeln, während man scrollt (Theo, 15.12.: ruhig, nicht zu schnell) */
+ol.steps{position:relative}
+ol.steps.zeigen::after{content:"";position:absolute;left:37px;top:38px;bottom:38px;width:2px;background:currentColor;opacity:.35;transform-origin:top;transform:scaleY(var(--linie,0));transition:transform 1.4s cubic-bezier(.25,.6,.25,1);z-index:0}
+ol.steps.zeigen li{position:relative;z-index:1;animation:none;opacity:0;transform:translateX(-48px);transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.7,.2,1),background-color .4s}
+ol.steps.zeigen li::before{transform:scale(.4);transition:transform .9s cubic-bezier(.3,1.5,.5,1) .5s}
+ol.steps.zeigen li.da{opacity:1;transform:none}
+ol.steps.zeigen li.da::before{transform:none}
+@media(prefers-reduced-motion:reduce){ol.steps.zeigen li,ol.steps.zeigen li::before,ol.steps.zeigen::after{opacity:1;transform:none;transition:none}}
+/* Beispiel-Kundenseite im Startbild: lebendiger und präsenter (Theo, 15.12.). Inhalt ist erfunden und als Beispiel beschriftet. */
+.hero .pic{min-height:420px}
+.hero .k-win{inset:0 14% 6% -2%;border-radius:16px;box-shadow:0 0 0 1px var(--s3),0 40px 80px -30px rgba(20,30,90,.45)}
+.k-site{--k-ton:#c2603f;--k-hell:#fbf1ea;--k-dunkel:#2d1d17;background:var(--k-hell);color:var(--k-dunkel);height:calc(100% - 30px);padding:14px 18px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:14px;font-size:12px;line-height:1.3}
+.k-nav{display:flex;align-items:center;gap:14px}.k-nav strong{display:flex;align-items:center;gap:6px;font-size:14px;margin-right:auto}
+.k-nav strong i{width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--k-ton)}.k-nav span{opacity:.7}
+.k-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;align-items:center}
+.k-txt{display:grid;gap:7px;justify-items:start}.k-txt small{font-size:11px;color:var(--k-ton);font-weight:700}
+.k-txt b{font-size:clamp(18px,2.3vw,26px);line-height:1.05;letter-spacing:-.02em}.k-txt em{font-style:normal;opacity:.75}
+.k-txt u{text-decoration:none;background:var(--k-ton);color:#fff;font-weight:700;padding:7px 14px;border-radius:999px;margin-top:4px}
+.k-bild{position:relative;aspect-ratio:1/1;max-height:100%;border-radius:14px;overflow:hidden;background:linear-gradient(170deg,#f6c7a8,#e98f6c 60%,#b9533a)}
+.k-sonne{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:#ffe9c9;top:12%;right:12%;opacity:.9}
+.k-vase{position:absolute;left:18%;bottom:0;width:32%;height:62%;background:#5b2f22;border-radius:44% 44% 10% 10%/30% 30% 8% 8%}
+.k-vase::before{content:"";position:absolute;left:30%;top:-10%;width:40%;height:16%;background:#5b2f22;border-radius:4px}
+.k-schale{position:absolute;right:10%;bottom:0;width:42%;height:22%;background:#fbf1ea;border-radius:0 0 50% 50%/0 0 100% 100%}
+.k-karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.k-karten div{background:#fff;border-radius:10px;padding:6px;display:grid;gap:5px;box-shadow:0 6px 14px -10px rgba(45,29,23,.5)}
+.k-karten i{display:block;height:34px;border-radius:7px}.k-karten span{font-weight:700;padding:0 2px 2px}
+.k1{background:linear-gradient(135deg,#e98f6c,#c2603f)}.k2{background:linear-gradient(135deg,#9db7a5,#5f8a74)}.k3{background:linear-gradient(135deg,#f3d9a4,#d9a24e)}
+.k-win .cap{color:var(--k-dunkel,#2d1d17);opacity:.6}
+@media(max-width:520px){.hero .pic{min-height:360px}.k-site{font-size:10px;padding:10px 12px 30px;gap:10px}.k-nav span{display:none}.k-karten i{height:24px}}
+/* Badge „Kostenfrei, bis deine Website online ist“ (Theo, 15.12.) */
+.badge{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:6px 14px 6px 10px;border-radius:999px;background:color-mix(in srgb,#ff8f73 18%,var(--bg));color:var(--ink);font-size:15px;font-weight:700;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#ff8f73 60%,transparent)}
+.badge::before{content:"";width:10px;height:10px;border-radius:50%;background:#ff8f73;box-shadow:0 0 0 4px color-mix(in srgb,#ff8f73 30%,transparent)}
+/* Münster-Skyline als Wasserzeichen (eigene Zeichnung, kein Stadtwappen), wandert beim Scrollen leicht mit */
+.hero{position:relative}
+.ms-wz{position:absolute;left:max(5vw,16px,calc((100vw - 1180px)/2 + 5vw));bottom:0;width:min(44vw,540px);height:auto;color:var(--acc);opacity:.045;pointer-events:none;z-index:0;transform:translateY(var(--wz-y,0px));will-change:transform;-webkit-mask-image:linear-gradient(to top,#000 55%,transparent);mask-image:linear-gradient(to top,#000 55%,transparent)}
+.hero .in{position:relative;z-index:1}
+/* „Deine Website“, rechte Spalte: als eigene Karte abgesetzt, Häkchen zeichnen sich nacheinander (Theo, 15.12.) */
+.web-band .gets-box{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(24px,3.4vw,40px);box-shadow:0 40px 80px -36px rgba(0,0,20,.55);position:relative;overflow:hidden}
+.web-band .gets-box>*{position:relative;z-index:1}.web-band .gets-box::after{content:"";position:absolute;right:-70px;bottom:-90px;width:180px;height:180px;border-radius:50%;background:#ff8f73;opacity:.18}
+.web-band ul.gets li{padding-left:52px}
+.web-band ul.gets li::before{width:36px;height:36px;top:0;background:var(--acc);border-radius:50%}
+.web-band ul.gets li::after{content:"";position:absolute;left:12px;top:9px;width:9px;height:15px;border:solid var(--on);border-width:0 3.5px 3.5px 0;transform:rotate(45deg)}
+.web-band .gets-note{opacity:.8}
+.gets-box.anim{opacity:0;transform:translateY(40px) rotate(-1.5deg);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);animation:none}
+.gets-box.anim li{opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.5s + var(--i)*.45s)}
+.gets-box.anim li::before{transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(.7s + var(--i)*.45s)}
+.gets-box.anim li::after{clip-path:inset(100% 0 0 0);transition:clip-path .45s ease;transition-delay:calc(1.05s + var(--i)*.45s)}
+.gets-box.anim .gets-note{opacity:0;transition:opacity 1s ease 2.1s}
+.gets-box.anim.da{opacity:1;transform:none}
+.gets-box.anim.da li{opacity:1;transform:none}.gets-box.anim.da li::before{transform:none}.gets-box.anim.da li::after{clip-path:inset(0)}
+.gets-box.anim.da .gets-note{opacity:.8}
+/* App-Symbole im iPhone führen zur jeweiligen App-Seite (Theo, 15.12.) */
+.ph-app{display:grid;justify-items:center;gap:4px;width:100%;text-decoration:none;color:inherit;border-radius:14px;transition:transform .2s}
+.ph-app:hover{transform:scale(1.08)}.ph-app:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hero .phone{pointer-events:auto}
+
+/* "Deine App": Platzhalter wird zur fertigen App, Klick führt zur Anfrage */
+.da-icon{position:relative;display:block;width:100%;max-width:62px;aspect-ratio:1;border-radius:22%}
+.da-leer,.da-voll{position:absolute;inset:0;display:grid;place-items:center;border-radius:22%}
+.da-leer{border:2px dashed rgba(255,255,255,.55);color:rgba(255,255,255,.8);font:300 30px/1 system-ui,sans-serif;animation:da-leer 7s ease-in-out infinite}
+.da-voll{background:linear-gradient(135deg,#1f35d6,#ff8f73);box-shadow:0 6px 16px -6px rgba(255,143,115,.7);opacity:0;transform:scale(.6) rotate(-12deg);animation:da-voll 7s ease-in-out infinite}
+.da-icon::after{content:"";position:absolute;inset:-4px;border-radius:26%;border:2px solid #ff8f73;opacity:0;animation:da-ring 7s ease-out infinite}
+@keyframes da-leer{0%,30%{opacity:1;transform:scale(1)}42%,88%{opacity:0;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes da-voll{0%,32%{opacity:0;transform:scale(.6) rotate(-12deg)}44%{opacity:1;transform:scale(1.08) rotate(0)}50%,86%{opacity:1;transform:scale(1) rotate(0)}96%,100%{opacity:0;transform:scale(.6) rotate(-12deg)}}
+@keyframes da-ring{0%,42%{opacity:0;transform:scale(1)}46%{opacity:.9;transform:scale(1)}62%,100%{opacity:0;transform:scale(1.35)}}
+.deine-app:hover .da-leer,.deine-app:focus-visible .da-leer{animation:none;opacity:0}
+.deine-app:hover .da-voll,.deine-app:focus-visible .da-voll{animation:none;opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.da-leer,.da-icon::after{animation:none;opacity:0}.da-voll{animation:none;opacity:1;transform:none}}
+#start.da-ziel .form{animation:da-ziel 1.2s ease-out}
+@keyframes da-ziel{0%{box-shadow:0 0 0 0 rgba(255,143,115,.7)}100%{box-shadow:0 0 0 18px rgba(255,143,115,0)}}

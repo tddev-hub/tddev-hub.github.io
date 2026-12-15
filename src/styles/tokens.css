@@ -1,0 +1,8 @@
+/* Design-Tokens von dolabst.de (Entwurf „Klar“). Farben, Schrift und Radien nur hier ändern. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#0d0f1c);--ink:light-dark(#0e0f14,#eef0f8);--leise:light-dark(#4a4f63,#b4b9cc);
+  --acc:light-dark(#1f35d6,#7d8cff);--on:light-dark(#fff,#0d0f1c);--soft:light-dark(#f1f3fb,#171a2c);
+  --rand:light-dark(#e4e7f3,#2c3050);--kor:#ff8f73;
+  --schrift:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --radius:20px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}

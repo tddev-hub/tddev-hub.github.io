@@ -1,0 +1,6 @@
+---
+// Datenschutzerklärung der Website (Fassung von Theo, 15.12.2026). Text in src/inhalte/datenschutz.html.
+import Rahmen from '../../layouts/Rahmen.astro';
+import text from '../../inhalte/datenschutz.html?raw';
+---
+<Rahmen titel="Datenschutzerklärung – DoLabst" sprache="de" beschreibung="Datenschutzerklärung von DoLabst (dolabst.de)."><article class="text" set:html={text} /></Rahmen>

@@ -1,0 +1,39 @@
+# Baut dolabst.de mit Astro und veröffentlicht es auf GitHub Pages.
+# Voraussetzung (einmalig): Settings → Pages → Source: „GitHub Actions“.
+name: Website veröffentlichen
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # für den Vergleich mit der alten Website (werkzeuge/pruefen.mjs)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build   # bricht ab, wenn eine geschützte Adresse oder ein Rechtstext abweicht
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

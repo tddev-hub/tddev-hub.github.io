@@ -1,0 +1,8 @@
+---
+import Rahmen from '../../../layouts/Rahmen.astro';
+import { BRIEFINGS } from '../../../lib/daten';
+import { kundenseite } from '../../../lib/briefing';
+export function getStaticPaths() { return BRIEFINGS.map(b => ({ params: { code: b.code }, props: { b } })); }
+const { b } = Astro.props;
+---
+<Rahmen titel={`Kundenbereich – ${b.kunde}`} sprache="de" privat><Fragment set:html={kundenseite(b)} /></Rahmen>

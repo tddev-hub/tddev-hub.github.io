@@ -1,0 +1,65 @@
+---
+// Startseite. Inhalt und Aussehen kommen aus dem freigegebenen Entwurf „Klar“:
+//   node werkzeuge/startseite-uebernehmen.mjs <entwurf.html>
+// schreibt src/inhalte/startseite.html und src/styles/start.css neu.
+import Kopfdaten from '../components/Kopfdaten.astro';
+import inhalt from '../inhalte/startseite.html?raw';
+import css from '../styles/start.css?raw';
+import extra from '../styles/start-extra.css?raw';
+---
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoLabst – Website &amp; App nach deinen Vorgaben</title>
+<meta name="description" content="DoLabst aus Münster: Websites und Apps nach deinen Vorgaben. Persönlich, durchdacht, ohne Tracker.">
+<Kopfdaten />
+<style is:inline set:html={css}></style>
+<style is:inline set:html={extra}></style>
+</head>
+<body>
+<Fragment set:html={inhalt} />
+<script is:inline>{
+// Schritte in „Deine Website“ einzeln einblenden, sobald der jeweilige Schritt gut sichtbar ist
+const ol = document.querySelector('ol.steps');
+if (ol && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const li = [...ol.querySelectorAll('li')];
+  ol.classList.add('zeigen');
+  const beob = new IntersectionObserver(eintraege => {
+    for (const e of eintraege) if (e.isIntersecting) { e.target.classList.add('da'); beob.unobserve(e.target); }
+    const n = li.filter(x => x.classList.contains('da')).length;
+    ol.style.setProperty('--linie', n < 2 ? 0 : (n - 1) / (li.length - 1));
+  }, { rootMargin: '0px 0px -22% 0px', threshold: .6 });
+  li.forEach(x => beob.observe(x));
+}
+// Skyline im Hintergrund: bewegt sich beim Scrollen leicht (Parallaxe)
+const wz = document.querySelector('.ms-wz');
+if (wz && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let t = 0;
+  const lauf = () => { t = 0; const y = Math.min(scrollY, innerHeight); wz.style.setProperty('--wz-y', (y * 0.08) + 'px'); };
+  addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(lauf); }, { passive: true }); lauf();
+}
+// Karte rechts daneben: abgesetzt hereinkommen, Häkchen nacheinander
+const box = document.querySelector('.web-band .gets-box');
+if (box && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  box.querySelectorAll('li').forEach((x, i) => x.style.setProperty('--i', i));
+  box.classList.add('anim');
+  const b2 = new IntersectionObserver(e => { if (e[0].isIntersecting) { box.classList.add('da'); b2.disconnect(); } }, { rootMargin: '0px 0px -20% 0px', threshold: .3 });
+  b2.observe(box);
+}
+// „Deine App“ im iPhone: zur Anfrage springen, Wunsch vormerken, Formular kurz aufleuchten lassen
+const da = document.querySelector('.deine-app'), start = document.getElementById('start');
+if (da && start) da.addEventListener('click', ev => {
+  ev.preventDefault();
+  const noch = document.getElementById('noch');
+  if (noch && !noch.value.trim()) noch.value = 'Ich interessiere mich für eine eigene App.';
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  start.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' });
+  history.replaceState(null, '', '#start');
+  start.classList.remove('da-ziel'); setTimeout(() => start.classList.add('da-ziel'), ruhig ? 0 : 650);
+  setTimeout(() => document.getElementById('name')?.focus({ preventScroll: true }), ruhig ? 0 : 900);
+});
+}</script>
+</body>
+</html>
