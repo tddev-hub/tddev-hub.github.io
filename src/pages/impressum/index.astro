@@ -1,0 +1,5 @@
+---
+import Rahmen from '../../layouts/Rahmen.astro';
+import { inhalt } from '../../lib/markdown';
+---
+<Rahmen titel="Impressum / Legal notice" sprache="de" noindex><article class="text" set:html={'\n' + inhalt('impressum.md')} /></Rahmen>

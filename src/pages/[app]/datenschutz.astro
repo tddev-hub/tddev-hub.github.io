@@ -1,0 +1,8 @@
+---
+import Rahmen from '../../layouts/Rahmen.astro';
+import { APPS } from '../../lib/daten';
+import { inhalt } from '../../lib/markdown';
+export function getStaticPaths() { return APPS.map(a => ({ params: { app: a.id }, props: { a } })); }
+const { a } = Astro.props;
+---
+<Rahmen titel={`Datenschutzerklärung – ${a.name}`} sprache="de" bereich={a.id}><article class="text" set:html={'\n' + inhalt(`${a.id}-datenschutz.md`)} /></Rahmen>
