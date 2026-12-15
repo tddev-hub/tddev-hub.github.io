@@ -16,16 +16,44 @@ export const APPS: App[] = [
 ];
 export const app = (id: string) => APPS.find(a => a.id === id)!;
 
-// ---------- Kunden-Briefings unter dolabst.de/briefing/ ----------
+// ---------- Kundenbereiche unter dolabst.de/briefing/ ----------
 // dolabst.de/briefing/ zeigt nur ein Feld „Zugangscode“. Der Code ist gleichzeitig der Ordnername.
 // Eine Liste der Codes steht nirgends auf der Website: Die Seite prüft nur, ob der Ordner existiert.
 // NEUEN KUNDEN HINZUFÜGEN:
 //   1. Code: Vorname + Bindestrich + 6 zufällige Zeichen (a–z, 2–9), z. B. 'anna-q8m4tx'.
-//   2. Entwürfe und Fragebogen als HTML in public/briefing/<code>/ ablegen.
+//   2. Nur die Entwürfe als HTML in public/briefing/<code>/ ablegen.
 //      In jede Datei in den <head>: <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
-//      Im Fragebogen die Entwurf-Links relativ setzen (z. B. "entwurf-frisch.html").
-//   3. Hier einen Eintrag ergänzen und bauen.
-export type Briefing = { code: string; kunde: string; anrede: string; entwuerfe: [string, string, string][]; fragebogen: string };
+//      Keine externen Schriften (Google Fonts o. Ä.): `npm run build` bricht sonst ab.
+//   3. Hier einen Eintrag ergänzen (Muster: test-atelier-mira) und bauen. Der Fragebogen entsteht daraus
+//      automatisch unter dolabst.de/briefing/<code>/fragebogen/ (Aufbau: src/lib/fragebogen.ts).
+//      Unter `fragebogen.vorlage` den Block „Vorlage für den Fragebogen (Schritt 2)“ aus der Anfrage-Mail
+//      unverändert einfügen. Unter `recherche` steht, was du selbst gefunden hast (Instagram, alte Website).
+//      Nichts erfinden: Was du nicht weißt, leer lassen. Der Kunde ergänzt es im Fragebogen.
+//      Optional pro Entwurf als 4. Wert: Kurzbeschreibung und Farben für die Vorschau im Fragebogen.
+
+// Stilvorschau im Fragebogen: Beschreibung und Farben [Hintergrund, Schrift, Akzent]
+export type EntwurfVorschau = { text: string; farben: [string, string, string] };
+export type Entwurf = [nr: string, name: string, datei: string, vorschau?: EntwurfVorschau];
+
+// Block „Vorlage für den Fragebogen (Schritt 2)“ aus der Anfrage-Mail (Kontaktformular bzw. Worker)
+export type Vorlage = {
+  vorname: string;
+  auftrag: string;              // 'Neue Website', 'Redesign', 'Smartphone-App' (auch mehrere, mit Komma)
+  branche: string;
+  gefunden: string;             // „Was ich mache“ in den Worten des Kunden
+  ziele: string[];              // „Wichtig ist mir …“, im Fragebogen vorausgewählt
+  links: [string, string][];
+  domain: string;
+};
+export type Fragebogen = {
+  vorlage: Vorlage;
+  recherche?: string;           // eigene Recherche, Absätze mit \n trennen
+  bereiche: [string, boolean][]; // vorgeschlagene Seitenbereiche bzw. App-Funktionen, true = vorausgewählt
+  weitereZiele?: string[];      // zusätzliche Ziele zur Auswahl (nicht vorausgewählt)
+  beispiel?: boolean;           // Testkunde: alles wird deutlich als Beispiel gekennzeichnet
+};
+// fragebogen: Daten für die Vorlage (neu) oder Dateiname eines alten, fertigen Fragebogens (nur testkunde-entfernt)
+export type Briefing = { code: string; kunde: string; anrede: string; entwuerfe: Entwurf[]; fragebogen: string | Fragebogen };
 export const BRIEFINGS: Briefing[] = [
   { code: 'testkunde-entfernt', kunde: 'Testkundin', anrede: 'Hallo Testkundin',
     entwuerfe: [
@@ -37,8 +65,26 @@ export const BRIEFINGS: Briefing[] = [
   // Testkunde zum Ausprobieren des Ablaufs (Theo, 15.12.): frei erfunden, überall als Beispiel gekennzeichnet.
   { code: 'test-atelier-mira', kunde: 'Atelier Mira (Testkunde, Beispieldaten)', anrede: 'Hallo Mira',
     entwuerfe: [
-      ['Entwurf A', 'Ruhig & hell', 'entwurf-ruhig.html'],
-      ['Entwurf B', 'Kräftig & modern', 'entwurf-kraeftig.html'],
+      ['Entwurf A', 'Ruhig & hell', 'entwurf-ruhig.html',
+        { text: 'Helles Sandweiß, Terrakotta als Akzent', farben: ['#c2603f', '#ffffff', '#2d1d17'] }],
+      ['Entwurf B', 'Kräftig & modern', 'entwurf-kraeftig.html',
+        { text: 'Tiefes Blau, große Schrift, klare Kanten', farben: ['#1d2b5e', '#ffffff', '#f2b134'] }],
     ],
-    fragebogen: 'fragebogen.html' },
+    fragebogen: {
+      beispiel: true,
+      // So kommt der Block aus der Anfrage-Mail (hier mit Beispieldaten):
+      vorlage: {
+        vorname:"Mira",
+        auftrag:"Neue Website",
+        branche:"Kunst, Design & Foto",
+        gefunden:"Keramikwerkstatt mit Drehkursen und Unikaten (Beispiel)",
+        ziele:["Kurse und Termine","online buchen","Inhalte selbst ändern"],
+        links:[["Instagram","https://example.com/atelier-mira"]],
+        domain:"",
+      },
+      recherche: 'Atelier Mira ist eine ausgedachte Keramikwerkstatt: Drehkurse für Einsteiger, handgemachte Unikate und eine offene Werkstatt an zwei Abenden pro Woche.\nBisher gibt es nur ein Instagram-Profil, Kurse werden per Nachricht gebucht.',
+      bereiche: [['Kurse & Termine', true], ['Unikate', true], ['Offene Werkstatt', true], ['Über mich', true], ['Kontakt / Anfrage', true],
+        ['Häufige Fragen', false], ['Gutscheine', false], ['Online-Shop', false]],
+      weitereZiele: ['Unikate schöner zeigen'],
+    } },
 ];
