@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Website-Briefing – laufen lernen wie barfuß</title>
+<title>Fragebogen – laufen lernen wie barfuß</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#121316);--card:light-dark(#ffffff,#1c1d22);--ink:light-dark(#16181d,#eeeef0);--muted:light-dark(#5d6170,#a3a6b2);--line:light-dark(#e2e2dc,#2e3038);--acc:light-dark(#3346c8,#8f9dff);--acc-ink:light-dark(#ffffff,#10122a);--soft:light-dark(#eceefb,#23264a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -28,7 +28,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .top span{font-size:14px;color:var(--muted);white-space:nowrap}
 .bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .35s ease}
 </style>
-<div class="top"><div class="in"><b id="brand">Website-Briefing</b><span id="count"></span></div><div class="bar"><i id="bar"></i></div></div>
+<div class="top"><div class="in"><b id="brand">Fragebogen</b><span id="count"></span></div><div class="bar"><i id="bar"></i></div></div>
 
 <style>
 main{max-width:680px;margin:auto;padding:36px 20px 120px}
@@ -97,7 +97,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 const app=document.getElementById("app"),next=document.getElementById("next"),back=document.getElementById("back"),bar=document.getElementById("bar"),count=document.getElementById("count");
-document.getElementById("brand").textContent="Website-Briefing · "+CONFIG.kunde;
+document.getElementById("brand").textContent="Fragebogen · "+CONFIG.kunde;
 const chips=(name,opts,multi,sel)=>`<div class="chips">${opts.map(o=>`<label class="chip${multi?" box":""}"><input type="${multi?"checkbox":"radio"}" name="${name}" value="${esc(o)}" ${(multi?sel.includes(o):sel===o)?"checked":""}>${esc(o)}</label>`).join("")}</div>`;
 
 const steps=[
@@ -108,14 +108,14 @@ const steps=[
  {render:()=>`<h2>Welcher Stil gefällt dir?</h2><p class="muted">Drei erste Entwürfe kannst du dir direkt ansehen (öffnen in einem neuen Tab): ${CONFIG.entwuerfe.map(e=>`<a href="${esc(e[1])}" target="_blank" rel="noopener">${esc(e[0])}</a>`).join(" · ")}</p><div class="styles">${CONFIG.stile.map(s=>`<label class="style"><input type="radio" name="stil" value="${esc(s.id)}" ${S.stil===s.id?"checked":""}><div class="pv" style="background:${s.bg};color:${s.fg}"><b>Aa</b><i style="width:60%;background:${s.bar}"></i><i style="width:40%;background:${s.bar};opacity:.5"></i></div><div class="t"><strong>${esc(s.name)}</strong>${esc(s.text)}</div></label>`).join("")}</div><label class="f" for="vb">Eine Website, die dir gefällt? <span class="muted">(optional)</span></label><input type="url" id="vb" data-k="vorbild" placeholder="https://" value="${esc(S.vorbild)}"><label class="f" for="sn">Was soll auf keinen Fall sein? <span class="muted">(optional)</span></label><input type="text" id="sn" data-k="stilNotiz" value="${esc(S.stilNotiz)}">`,ok:()=>!!S.stil},
  {render:()=>`<h2>Deine Links</h2><p class="muted">Wohin sollen Besucher klicken können? Ergänze oder streiche einfach.</p><div id="links">${S.links.map((l,i)=>`<div class="row"><input type="text" aria-label="Bezeichnung" data-l="${i}" data-c="0" value="${esc(l[0])}"><input type="url" aria-label="Link" data-l="${i}" data-c="1" value="${esc(l[1])}"><button type="button" data-del="${i}" aria-label="Entfernen">×</button></div>`).join("")}</div><button type="button" class="add" id="addl">+ Link hinzufügen</button>`},
  {render:()=>`<h2>Fotos & Logo</h2><p class="muted">Gute Fotos machen die halbe Website aus.</p>${chips("fotos",["Ich schicke einen Link zu meinen Fotos","Nehmt Fotos von meinem Instagram","Bitte zusammen überlegen"],false,S.fotos)}<div ${S.fotos.startsWith("Ich schicke")?"":"hidden"}><label class="f" for="fl">Link zum Ordner (z. B. Google Drive, Dropbox, iCloud)</label><input type="url" id="fl" data-k="fotoLink" placeholder="https://" value="${esc(S.fotoLink)}"></div><div class="chips"><label class="chip box"><input type="checkbox" id="rechte" ${S.rechte?"checked":""}>Ich habe die Rechte an diesen Fotos</label></div><p class="muted small">Logo vorhanden?</p>${chips("logo",["Ja, kommt mit den Fotos","Nein, Schriftzug reicht","Wäre schön, eins zu haben"],false,S.logo)}`,ok:()=>!!S.fotos&&(S.fotos.startsWith("Bitte")||S.rechte)},
- {render:()=>`<h2>Zum Schluss</h2><p class="muted">Ganz kurz das Organisatorische.</p><p class="small"><b>Hast du schon eine Domain?</b></p>${chips("domain",["Ja","Nein","Weiß ich nicht"],false,S.domain)}<div ${S.domain==="Ja"?"":"hidden"}><input type="text" aria-label="Domain" data-k="domainName" placeholder="z. B. ${esc(CONFIG.domain)}" value="${esc(S.domainName)}"></div><p class="small" style="margin-top:18px"><b>Bis wann soll die Seite online sein?</b></p>${chips("termin",["So bald wie möglich","In 1–2 Monaten","Kein Zeitdruck"],false,S.termin)}<label class="f" for="so">Sonst noch etwas? <span class="muted">(optional)</span></label><textarea id="so" data-k="sonst">${esc(S.sonst)}</textarea>`,ok:()=>!!S.domain&&!!S.termin,btn:"Briefing erstellen"},
- {render:()=>`<h1>Danke, ${esc(CONFIG.vorname)}!</h1><p>Hier ist dein Briefing. Schick es bitte an ${esc(CONFIG.betreuer)}: <b>${esc(CONFIG.email)}</b></p><div class="done"><button class="btn" id="copy" type="button">Briefing kopieren</button><a class="btn ghost" id="mail" style="display:inline-flex;align-items:center;text-decoration:none" href="#">Per E-Mail öffnen</a><button class="btn ghost" id="dbsave" type="button" hidden>Direkt senden</button></div><p class="muted small" id="msg" aria-live="polite"></p><pre id="out"></pre><p class="note">Deine Antworten liegen nur in diesem Browser, bis du sie selbst kopierst oder sendest.</p>`,btn:""}
+ {render:()=>`<h2>Zum Schluss</h2><p class="muted">Ganz kurz das Organisatorische.</p><p class="small"><b>Hast du schon eine Domain?</b></p>${chips("domain",["Ja","Nein","Weiß ich nicht"],false,S.domain)}<div ${S.domain==="Ja"?"":"hidden"}><input type="text" aria-label="Domain" data-k="domainName" placeholder="z. B. ${esc(CONFIG.domain)}" value="${esc(S.domainName)}"></div><p class="small" style="margin-top:18px"><b>Bis wann soll die Seite online sein?</b></p>${chips("termin",["So bald wie möglich","In 1–2 Monaten","Kein Zeitdruck"],false,S.termin)}<label class="f" for="so">Sonst noch etwas? <span class="muted">(optional)</span></label><textarea id="so" data-k="sonst">${esc(S.sonst)}</textarea>`,ok:()=>!!S.domain&&!!S.termin,btn:"Zusammenfassung erstellen"},
+ {render:()=>`<h1>Danke, ${esc(CONFIG.vorname)}!</h1><p>Hier ist deine Zusammenfassung. Schick es bitte an ${esc(CONFIG.betreuer)}: <b>${esc(CONFIG.email)}</b></p><div class="done"><button class="btn" id="copy" type="button">Zusammenfassung kopieren</button><a class="btn ghost" id="mail" style="display:inline-flex;align-items:center;text-decoration:none" href="#">Per E-Mail öffnen</a><button class="btn ghost" id="dbsave" type="button" hidden>Direkt senden</button></div><p class="muted small" id="msg" aria-live="polite"></p><pre id="out"></pre><p class="note">Deine Antworten liegen nur in diesem Browser, bis du sie selbst kopierst oder sendest.</p>`,btn:""}
 ];
 const total=steps.length-2;
 
 function briefing(){
  const st=CONFIG.stile.find(s=>s.id===S.stil);
- const L=[`# Website-Briefing`,`kunde: ${CONFIG.kunde}`,`datum: ${new Date().toLocaleDateString("de-DE")}`,``,
+ const L=[`# Fragebogen`,`kunde: ${CONFIG.kunde}`,`datum: ${new Date().toLocaleDateString("de-DE")}`,``,
  `## 1 zusammenfassung`,`status: ${S.passt}`,`korrektur: ${S.korrektur||"-"}`,``,
  `## 2 ziele`,...S.ziel.map(z=>`- ${z}`),``,
  `## 3 bereiche`,...S.bereiche.map(b=>`- ${b}`),`ergaenzung: ${S.bereichExtra||"-"}`,``,
@@ -169,7 +169,7 @@ async function finish(){
  document.getElementById("out").textContent=text;
  const msg=document.getElementById("msg");
  const mail=document.getElementById("mail");
- mail.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Website-Briefing "+CONFIG.kunde)+"&body="+encodeURIComponent(text);
+ mail.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Fragebogen "+CONFIG.kunde)+"&body="+encodeURIComponent(text);
  document.getElementById("copy").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText(text);msg.textContent="Kopiert! Jetzt einfach in eine E-Mail einfügen."}
   catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("out"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);msg.textContent="Text ist markiert – bitte mit Strg+C bzw. ⌘+C kopieren."}

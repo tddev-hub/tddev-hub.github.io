@@ -11,9 +11,10 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const ref = process.argv[2] || 'e2cffb3';
-const dist = new URL('../dist/', import.meta.url).pathname;
+const dist = fileURLToPath(new URL('../dist/', import.meta.url)); // auch unter Windows ein gültiger Pfad
 const git = (...a) => execFileSync('git', a, { maxBuffer: 1 << 26 });
 const alt = git('ls-tree', '-r', '--name-only', ref).toString().trim().split('\n')
   .filter(p => !p.startsWith('_') && !p.startsWith('.') && !p.includes('/_'));
@@ -22,6 +23,13 @@ let fehler = 0, ok = 0;
 const ERLAUBT = {
   'briefing/index.html': [['Briefing – DoLabst', 'Kundenbereich – DoLabst'], ['<h1>Briefing</h1>', '<h1>Kundenbereich</h1>']],
   'briefing/doris-z3v3c5/index.html': [['Briefing – laufen', 'Kundenbereich – laufen'], ['Website-Briefing für', 'Kundenbereich für']],
+  // Alter Fragebogen: nur die sichtbaren Wörter „Briefing“ → „Fragebogen“ bzw. „Zusammenfassung“
+  'briefing/doris-z3v3c5/fragebogen.html': [
+    ['<title>Website-Briefing – ', '<title>Fragebogen – '], ['<b id="brand">Website-Briefing</b>', '<b id="brand">Fragebogen</b>'],
+    ['"Website-Briefing · "', '"Fragebogen · "'], ['btn:"Briefing erstellen"', 'btn:"Zusammenfassung erstellen"'],
+    ['Hier ist dein Briefing.', 'Hier ist deine Zusammenfassung.'], ['>Briefing kopieren<', '>Zusammenfassung kopieren<'],
+    ['`# Website-Briefing`', '`# Fragebogen`'], ['"Website-Briefing "+CONFIG.kunde', '"Fragebogen "+CONFIG.kunde'],
+  ],
 };
 const fehlt = m => { fehler++; console.log('✗ ' + m); };
 
@@ -42,7 +50,15 @@ for (const pfad of alt) {
   const vorher = git('show', `${ref}:${pfad}`);
   const nachher = readFileSync(neu);
   if (!pfad.endsWith('index.html')) {
-    if (Buffer.compare(vorher, nachher)) fehlt(`Datei verändert: /${pfad}`); else ok++;
+    // Unter Windows (git core.autocrlf) kommen Textdateien mit CRLF aus dem Checkout: nur das gilt nicht als Änderung.
+    // Erlaubte Wortänderungen (ERLAUBT) werden vorher eingerechnet, alles andere muss gleich bleiben.
+    const lf = b => b.toString('latin1').replace(/\r\n/g, '\n');
+    let v = lf(vorher);
+    for (const [a, b] of ERLAUBT[pfad] || []) {
+      const [al, bl] = [a, b].map(s => Buffer.from(s, 'utf8').toString('latin1')); // gleiche Kodierung wie die Datei
+      if (!v.includes(al)) fehlt(`/${pfad}: erwartete Stelle fehlt: ${a}`); v = v.split(al).join(bl);
+    }
+    if (Buffer.compare(vorher, nachher) && v !== lf(nachher)) fehlt(`Datei verändert: /${pfad}`); else ok++;
     continue;
   }
   if (pfad === 'index.html') { ok++; continue; } // Startseite wird bewusst neu gestaltet

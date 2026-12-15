@@ -1,7 +1,8 @@
-// Briefing-Bereich (Kundenbereich): Zugangsseite und Startseite je Kunde.
+// Kundenbereich: Zugangsseite und Startseite je Kunde.
 // Adressen /briefing/ und /briefing/<code>/ bleiben, damit verschickte Links weiter funktionieren.
 import type { Briefing } from './daten';
 import { esc } from './markdown';
+import { fragebogenLink } from './fragebogen';
 
 export const BRIEFING_CSS = `<style>
 .feld{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0 8px}
@@ -52,7 +53,7 @@ ${b.entwuerfe.map(([nr, name, datei]) => `  <a class="karte" href="${datei}" tar
     <div><h2>${esc(nr)}</h2><p>${esc(name)}</p></div><span class="pfeil">öffnet in neuem Tab ↗</span>
   </a>`).join('\n')}
   <h2 style="margin:16px 0 0">2. Fragebogen ausfüllen</h2>
-  <a class="karte hervor" href="${b.fragebogen}">
+  <a class="karte hervor" href="${fragebogenLink(b)}">
     <span class="nr">?</span><div><h2>Fragebogen</h2><p>Höchstens 7 kurze Fragen, vieles ist schon vorausgefüllt.</p></div>
   </a>
 </section>
