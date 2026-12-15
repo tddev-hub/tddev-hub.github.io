@@ -16,16 +16,19 @@ export const APPS: App[] = [
 ];
 export const app = (id: string) => APPS.find(a => a.id === id)!;
 
-// ---------- Kundenbereiche unter dolabst.de/briefing/ ----------
-// dolabst.de/briefing/ zeigt nur ein Feld „Zugangscode“. Der Code ist gleichzeitig der Ordnername.
+// ---------- Kundenbereiche unter dolabst.de/kunde/<code>/ ----------
+// Jeder Kunde bekommt genau einen Link: dolabst.de/kunde/<code>/ (Entwürfe + Fragebogen unter …/fragebogen/).
+// dolabst.de/kunde/ zeigt nur ein Feld „Zugangscode“. Der Code ist gleichzeitig der Ordnername.
 // Eine Liste der Codes steht nirgends auf der Website: Die Seite prüft nur, ob der Ordner existiert.
+// Alte Kunden liegen weiter unter /briefing/<code>/ (ort: 'briefing'), diese Adressen bleiben für immer.
 // NEUEN KUNDEN HINZUFÜGEN:
-//   1. Code: Vorname + Bindestrich + 6 zufällige Zeichen (a–z, 2–9), z. B. 'anna-q8m4tx'.
-//   2. Nur die Entwürfe als HTML in public/briefing/<code>/ ablegen.
+//   1. Code erzeugen: node werkzeuge/kundencode.mjs "Name der Firma oder Person"
+//      → Name + Bindestrich + 6 zufällige Zeichen, z. B. 'atelier-mira-hc9hvc'.
+//   2. Nur die Entwürfe als HTML in public/kunde/<code>/ ablegen.
 //      In jede Datei in den <head>: <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
 //      Keine externen Schriften (Google Fonts o. Ä.): `npm run build` bricht sonst ab.
-//   3. Hier einen Eintrag ergänzen (Muster: test-atelier-mira) und bauen. Der Fragebogen entsteht daraus
-//      automatisch unter dolabst.de/briefing/<code>/fragebogen/ (Aufbau: src/lib/fragebogen.ts).
+//   3. Hier einen Eintrag ergänzen (Muster: atelier-mira-hc9hvc) und bauen. Der Fragebogen entsteht daraus
+//      automatisch unter dolabst.de/kunde/<code>/fragebogen/ (Aufbau: src/lib/fragebogen.ts).
 //      Unter `fragebogen.vorlage` den Block „Vorlage für den Fragebogen (Schritt 2)“ aus der Anfrage-Mail
 //      unverändert einfügen. Unter `recherche` steht, was du selbst gefunden hast (Instagram, alte Website).
 //      Nichts erfinden: Was du nicht weißt, leer lassen. Der Kunde ergänzt es im Fragebogen.
@@ -53,9 +56,12 @@ export type Fragebogen = {
   beispiel?: boolean;           // Testkunde: alles wird deutlich als Beispiel gekennzeichnet
 };
 // fragebogen: Daten für die Vorlage (neu) oder Dateiname eines alten, fertigen Fragebogens (nur doris-z3v3c5)
-export type Briefing = { code: string; kunde: string; anrede: string; entwuerfe: Entwurf[]; fragebogen: string | Fragebogen };
+// ort: 'briefing' nur für alte Kunden unter /briefing/<code>/, sonst /kunde/<code>/
+export type Briefing = { code: string; kunde: string; anrede: string; entwuerfe: Entwurf[]; fragebogen: string | Fragebogen; ort?: 'briefing' };
+// Adresse des Kundenbereichs, z. B. '/kunde/atelier-mira-hc9hvc/'
+export const kundenPfad = (b: Briefing) => `/${b.ort ?? 'kunde'}/${b.code}/`;
 export const BRIEFINGS: Briefing[] = [
-  { code: 'doris-z3v3c5', kunde: 'laufen lernen wie barfuß', anrede: 'Hallo Doris',
+  { code: 'doris-z3v3c5', ort: 'briefing', kunde: 'laufen lernen wie barfuß', anrede: 'Hallo Doris',
     entwuerfe: [
       ['Entwurf A', 'Hell & frisch', 'entwurf-frisch.html'],
       ['Entwurf B', 'Bunt & verspielt', 'entwurf-verspielt.html'],
@@ -63,7 +69,8 @@ export const BRIEFINGS: Briefing[] = [
     ],
     fragebogen: 'fragebogen.html' },
   // Testkunde zum Ausprobieren des Ablaufs (Theo, 15.12.): frei erfunden, überall als Beispiel gekennzeichnet.
-  { code: 'test-atelier-mira', kunde: 'Atelier Mira (Testkunde, Beispieldaten)', anrede: 'Hallo Mira',
+  // Früher /briefing/test-atelier-mira/, dort liegen jetzt nur Weiterleitungen (public/briefing/test-atelier-mira/).
+  { code: 'atelier-mira-hc9hvc', kunde: 'Atelier Mira (Testkunde, Beispieldaten)', anrede: 'Hallo Mira',
     entwuerfe: [
       ['Entwurf A', 'Ruhig & hell', 'entwurf-ruhig.html',
         { text: 'Helles Sandweiß, Terrakotta als Akzent', farben: ['#c2603f', '#ffffff', '#2d1d17'] }],

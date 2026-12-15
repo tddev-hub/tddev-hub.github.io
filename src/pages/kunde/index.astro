@@ -1,0 +1,6 @@
+---
+// dolabst.de/kunde/: nur das Feld „Zugangscode“ (findet Kunden unter /kunde/ und /briefing/)
+import Rahmen from '../../layouts/Rahmen.astro';
+import { zugang } from '../../lib/briefing';
+---
+<Rahmen titel="Kundenbereich – DoLabst" sprache="de" privat><Fragment set:html={zugang} /></Rahmen>
