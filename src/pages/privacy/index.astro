@@ -1,0 +1,19 @@
+---
+// Alte, allgemeine Adresse (RIVET verweist im App Store über tddev-hub.github.io/privacy/ hierher). Bleibt unverändert erreichbar.
+import Rahmen from '../../layouts/Rahmen.astro';
+import { APPS, symbolBild, rechtsLinks } from '../../lib/bausteine';
+const html = `
+<article class="text">
+<h1>Privacy Policy · Datenschutz</h1>
+<p>Each of our apps has its own privacy policy. Please choose your app.<br>
+Jede unserer Apps hat eine eigene Datenschutzerklärung. Bitte wähle deine App.</p>
+</article>
+<section class="karten">
+${APPS.map(a => `  <div class="karte">
+    ${symbolBild(a, 48)}
+    <div><h2>${a.name}</h2><p>${rechtsLinks(a)}</p></div>
+  </div>`).join('\n')}
+</section>
+<p class="klein">Controller / Verantwortlicher: DoLabst – <a href="/impressum/">Legal notice / Impressum</a> · <a href="mailto:kontakt@dolabst.de">kontakt@dolabst.de</a></p>`;
+---
+<Rahmen titel="Privacy Policy / Datenschutz – DoLabst" sprache="en" beschreibung="Privacy policies for all DoLabst apps. · Datenschutzerklärungen aller Apps von DoLabst."><Fragment set:html={html} /></Rahmen>

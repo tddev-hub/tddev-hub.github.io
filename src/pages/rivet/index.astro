@@ -1,0 +1,23 @@
+---
+// Support-URL von RIVET im App Store – Inhalt unverändert lassen.
+import Rahmen from '../../layouts/Rahmen.astro';
+import { kontaktBereich } from '../../lib/bausteine';
+const html = `
+<section class="held">
+  <img class="symbol app-symbol" src="/rivet/symbol.png" alt="" width="120" height="120">
+  <h1>RIVET</h1>
+  <p class="unter">How far will you go?</p>
+  <p class="klein">A fast-paced party game for groups – for iPhone and iPad.<br>Das schnelle Partyspiel für Gruppen – für iPhone und iPad.</p>
+</section>
+<section class="schritte">
+  <div class="karte"><span class="nr">1</span><div><h2>Tap a tile · Feld antippen</h2><p>Players take turns tapping on tiles. · Reihum tippt jeder auf ein Feld.</p></div></div>
+  <div class="karte"><span class="nr">2</span><div><h2>Make it yours · Mach es persönlich</h2><p>Emojis, icons or your own photos and sounds. · Emojis, Symbole oder eigene Fotos und Sounds.</p></div></div>
+  <div class="karte"><span class="nr">3</span><div><h2>Blank tile? · Leeres Feld?</h2><p>Whoever hits the blank tile loses the round. · Wer das leere Feld erwischt, verliert die Runde.</p></div></div>
+</section>
+${kontaktBereich('rivet')}
+<section class="links">
+  <h2>Legal · Rechtliches</h2>
+  <p><a href="/rivet/privacy/">Privacy Policy</a> · <a href="/rivet/datenschutz/">Datenschutzerklärung</a> · <a href="/impressum/">Impressum / Legal notice</a></p>
+</section>`;
+---
+<Rahmen titel="RIVET – Game of Chance" sprache="en" bereich="rivet" beschreibung="RIVET: a fast-paced party game for groups. Whoever hits the blank tile loses the round."><Fragment set:html={html} /></Rahmen>
