@@ -33,11 +33,9 @@ ol.steps.zeigen li.da::before{transform:none}
 /* Badge „Kostenfrei, bis deine Website online ist“ (Theo, 15.12.) */
 .badge{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:6px 14px 6px 10px;border-radius:999px;background:color-mix(in srgb,#ff8f73 18%,var(--bg));color:var(--ink);font-size:15px;font-weight:700;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#ff8f73 60%,transparent)}
 .badge::before{content:"";width:10px;height:10px;border-radius:50%;background:#ff8f73;box-shadow:0 0 0 4px color-mix(in srgb,#ff8f73 30%,transparent)}
-/* Münster-Motiv (eigene Zeichnung: Giebelhäuser mit Bögen und Kirchturm, kein Stadtwappen) */
-.ms{white-space:nowrap}
-.ms-icon{display:inline-block;width:2.3em;height:auto;margin:0 0 0 .3em;vertical-align:-.2em;color:var(--acc)}
+/* Münster-Skyline als Wasserzeichen (eigene Zeichnung, kein Stadtwappen), wandert beim Scrollen leicht mit */
 .hero{position:relative}
-.ms-wz{position:absolute;left:max(2vw,8px);bottom:0;width:min(46vw,480px);height:auto;color:var(--acc);opacity:.07;pointer-events:none;z-index:0;stroke-width:1.6}
+.ms-wz{position:absolute;left:50%;bottom:0;width:max(900px,100%);height:auto;color:var(--acc);opacity:.06;pointer-events:none;z-index:0;transform:translate(calc(-50% + var(--wz-x,0px)),var(--wz-y,0px));will-change:transform}
 .hero .in{position:relative;z-index:1}
 /* „Deine Website“, rechte Spalte: als eigene Karte abgesetzt, Häkchen zeichnen sich nacheinander (Theo, 15.12.) */
 .web-band .gets-box{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(24px,3.4vw,40px);box-shadow:0 40px 80px -36px rgba(0,0,20,.55);position:relative;overflow:hidden}

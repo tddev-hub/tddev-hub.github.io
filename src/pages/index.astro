@@ -33,6 +33,13 @@ if (ol && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-moti
   }, { rootMargin: '0px 0px -22% 0px', threshold: .6 });
   li.forEach(x => beob.observe(x));
 }
+// Skyline im Hintergrund: bewegt sich beim Scrollen leicht (Parallaxe)
+const wz = document.querySelector('.ms-wz');
+if (wz && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let t = 0;
+  const lauf = () => { t = 0; const y = Math.min(scrollY, innerHeight); wz.style.setProperty('--wz-y', (y * 0.18) + 'px'); wz.style.setProperty('--wz-x', (-y * 0.06) + 'px'); };
+  addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(lauf); }, { passive: true }); lauf();
+}
 // Karte rechts daneben: abgesetzt hereinkommen, Häkchen nacheinander
 const box = document.querySelector('.web-band .gets-box');
 if (box && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
