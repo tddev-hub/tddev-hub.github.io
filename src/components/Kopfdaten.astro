@@ -1,6 +1,17 @@
 ---
 // Gemeinsame Angaben im <head>: Favicon (DoLabst-Zeichen), keine externen Schriften oder Tracker.
+// Mit `app` (nur Startseite): Web-App-Manifest, damit dolabst.de als App installiert werden kann.
+interface Props { app?: boolean }
+const { app } = Astro.props;
 ---
 <link rel="icon" type="image/svg+xml" href="/logo/dolabst-zeichen-hell.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/logo/dolabst-zeichen-hell-32.png">
-<link rel="apple-touch-icon" href="/logo/dolabst-zeichen-hell-180.png">
+{app ? <>
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0f1c" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DoLabst">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</> : <link rel="apple-touch-icon" href="/logo/dolabst-zeichen-hell-180.png">}
