@@ -55,19 +55,12 @@ export type Fragebogen = {
   weitereZiele?: string[];      // zusätzliche Ziele zur Auswahl (nicht vorausgewählt)
   beispiel?: boolean;           // Testkunde: alles wird deutlich als Beispiel gekennzeichnet
 };
-// fragebogen: Daten für die Vorlage (neu) oder Dateiname eines alten, fertigen Fragebogens (nur doris-z3v3c5)
+// fragebogen: Daten für die Vorlage (neu) oder Dateiname eines alten, fertigen Fragebogens
 // ort: 'briefing' nur für alte Kunden unter /briefing/<code>/, sonst /kunde/<code>/
 export type Briefing = { code: string; kunde: string; anrede: string; entwuerfe: Entwurf[]; fragebogen: string | Fragebogen; ort?: 'briefing' };
 // Adresse des Kundenbereichs, z. B. '/kunde/atelier-mira-hc9hvc/'
 export const kundenPfad = (b: Briefing) => `/${b.ort ?? 'kunde'}/${b.code}/`;
 export const BRIEFINGS: Briefing[] = [
-  { code: 'doris-z3v3c5', ort: 'briefing', kunde: 'laufen lernen wie barfuß', anrede: 'Hallo Doris',
-    entwuerfe: [
-      ['Entwurf A', 'Hell & frisch', 'entwurf-frisch.html'],
-      ['Entwurf B', 'Bunt & verspielt', 'entwurf-verspielt.html'],
-      ['Entwurf C', 'Klar & handwerklich', 'entwurf-klar.html'],
-    ],
-    fragebogen: 'fragebogen.html' },
   // Testkunde zum Ausprobieren des Ablaufs (Theo, 15.12.): frei erfunden, überall als Beispiel gekennzeichnet.
   // Früher /briefing/test-atelier-mira/, dort liegen jetzt nur Weiterleitungen (public/briefing/test-atelier-mira/).
   { code: 'atelier-mira-hc9hvc', kunde: 'Atelier Mira (Testkunde, Beispieldaten)', anrede: 'Hallo Mira',
