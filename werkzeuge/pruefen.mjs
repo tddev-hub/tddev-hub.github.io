@@ -1,4 +1,4 @@
-// Prüft den Bau (dist/) gegen die letzte Fassung der alten Website (Git-Stand e2cffb3, 15.12.2026).
+// Prüft den Bau (dist/) gegen die letzte Fassung der alten Website (Git-Stand 5635226, früher e2cffb3, 15.12.2026; Historie am 16.12.2026 bereinigt).
 // So bleibt dauerhaft sichergestellt, dass alle Adressen und Rechtstexte erhalten bleiben.
 // Aufruf nach `npm run build`:  node werkzeuge/pruefen.mjs [git-ref]
 // Geprüft wird:
@@ -13,7 +13,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ref = process.argv[2] || 'e2cffb3';
+const ref = process.argv[2] || '5635226';
 const ENTFERNT = ['briefing/testkunde-entfernt/'];
 const dist = fileURLToPath(new URL('../dist/', import.meta.url)); // auch unter Windows ein gültiger Pfad
 const git = (...a) => execFileSync('git', a, { maxBuffer: 1 << 26 });
