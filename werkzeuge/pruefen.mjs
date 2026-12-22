@@ -23,9 +23,13 @@ const alt = git('ls-tree', '-r', '--name-only', ref).toString().trim().split('\n
   .filter(p => !ENTFERNT.some(e => p.startsWith(e)));
 // Neues WakeDeal-Symbol „Nachtblau“ (Theo, 22.12.2026): Adresse bleibt, Bild darf sich ändern.
 const NEUES_BILD = ['wakedeal/symbol.svg'];
+// WakeDeal-Datenschutz und -Nutzungsbedingungen an den App-Stand angepasst (22.12.2026): Adresse, Titel und Sprache bleiben geprüft, der Text darf sich ändern.
+const NEUER_TEXT = ['wakedeal/datenschutz/index.html', 'wakedeal/privacy/index.html', 'wakedeal/nutzungsbedingungen/index.html'];
 let fehler = 0, ok = 0;
 // Bewusste, von Theo gewünschte Änderungen (15.12.2026): „Briefing“ heißt jetzt „Kundenbereich“, Adressen bleiben.
 const ERLAUBT = {
+  // Link auf die englischen Nutzungsbedingungen (22.12.2026)
+  'wakedeal/index.html': [['<a href="/wakedeal/nutzungsbedingungen/">Nutzungsbedingungen</a>', '<a href="/wakedeal/nutzungsbedingungen/">Nutzungsbedingungen</a> · <a href="/wakedeal/terms/">Terms of Use (English)</a>']],
   'briefing/index.html': [['Briefing – DoLabst', 'Kundenbereich – DoLabst'], ['<h1>Briefing</h1>', '<h1>Kundenbereich</h1>']],
 };
 const fehlt = m => { fehler++; console.log('✗ ' + m); };
@@ -64,6 +68,7 @@ for (const pfad of alt) {
   for (const [a, b] of ERLAUBT[pfad] || []) { if (!v.includes(a)) fehlt(`/${pfad}: erwartete Stelle fehlt: ${a}`); v = v.split(a).join(b); }
   const kv = kopf(v), kn = kopf(n);
   for (const k of Object.keys(kv)) if (kv[k] !== kn[k]) fehlt(`/${pfad}: ${k} anders: "${kv[k]}" → "${kn[k]}"`);
+  if (NEUER_TEXT.includes(pfad)) { ok++; continue; }
   const tv = text(haupt(v)), tn = text(haupt(n));
   if (tv !== tn) {
     let i = 0; while (tv[i] === tn[i]) i++;

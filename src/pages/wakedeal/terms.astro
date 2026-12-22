@@ -1,0 +1,5 @@
+---
+import Rahmen from '../../layouts/Rahmen.astro';
+import { inhalt } from '../../lib/markdown';
+---
+<Rahmen titel="Terms of Use – WakeDeal" sprache="en" bereich="wakedeal"><article class="text" set:html={'\n' + inhalt('wakedeal-terms.md')} /></Rahmen>
