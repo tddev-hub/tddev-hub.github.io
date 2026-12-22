@@ -66,7 +66,7 @@ More from Google: https://developers.google.com/ml-kit/ios-data-disclosure
 |---|---|---|---|
 | Email address (with "Sign in with Apple" possibly an address relayed by Apple), account ID, sign-in method, identifier from Apple | Account, sign-in, contact about your pledges | Art. 6(1)(b) GDPR (contract) | until the account is deleted |
 | Sign-ins: time, IP address, technical information about the app or device | keeping you signed in, protection against misuse | Art. 6(1)(b) and (f) GDPR | until you sign out, at the latest until the account is deleted |
-| Pledges: date, alarm time (including the one first confirmed), amount, type of proof, result (made it, overslept, cancelled free of charge, given up by deleting), times of confirmation, proof and result, payment status | Carrying out and settling the pledge | Art. 6(1)(b) GDPR | until the account is deleted; payment records see section 8 |
+| Pledges: date, alarm time (including the one first confirmed), amount, type of proof, result (made it, overslept, cancelled, deleted), times of confirmation, proof and result, payment status | Carrying out and settling the pledge | Art. 6(1)(b) GDPR | until the account is deleted; payment records see section 8 |
 | Appeals: your reason, time, decision | Handling your appeal | Art. 6(1)(b) GDPR | until the account is deleted |
 | Stripe customer number and payment IDs | Matching payments | Art. 6(1)(b) GDPR | until the account is deleted |
 | Times of your most recent payment attempts | Protection against misuse (at most 20 per hour) | Art. 6(1)(f) GDPR | until your next payment attempt after one hour has passed, at the latest until the account is deleted |
@@ -81,11 +81,10 @@ What does **not** go to the server: pledges of €0 (word of honor), photos, cam
 
 Our server settles pledges automatically:
 
-- **Made it, or cancelled in time:** The reserved amount is released.
+- **Made it, or cancelled or deleted before the alarm time:** The reserved amount is released.
 - **Overslept:** You do not deliver a proof within 30 minutes after the alarm time, or you give up. If the app does not report back within 2 hours after the alarm time, the server also rates the pledge as overslept. If you delivered the proof in time and were only offline, it is reported later, as long as the amount has not been charged yet. Without an appeal, the amount is charged after 24 hours.
-- **Alarm deleted after more than 10 minutes:** The pledge is lost and the amount is charged.
 
-This automated decision is necessary for performing the contract (Art. 22(2)(a) GDPR). If you overslept, you can file an **appeal** in the app within 24 hours. It is decided by a human; without a decision within 6 days, the appeal is accepted automatically. In every case, including after deleting an alarm, you can write to us at wakedeal@dolabst.de, express your point of view, contest the decision and have it reviewed by a human.
+This automated decision is necessary for performing the contract (Art. 22(2)(a) GDPR). If you overslept, you can file an **appeal** in the app within 24 hours. It is decided by a human; without a decision within 6 days, the appeal is accepted automatically. In every case, you can write to us at wakedeal@dolabst.de, express your point of view, contest the decision and have it reviewed by a human.
 
 ## 5. Services we use
 
@@ -93,7 +92,7 @@ This automated decision is necessary for performing the contract (Art. 22(2)(a) 
 Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapore 049513. Our database is located in the EU (Ireland). A data processing agreement (Art. 28 GDPR) is in place with Supabase. Some data, such as system logs, may also be processed outside the EU; this is based on the EU Standard Contractual Clauses.
 
 ### Stripe (payments)
-Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Ireland. When you put money on an alarm, Stripe only **reserves** the amount on your payment method. It is charged only if the pledge is lost (see section 4). You enter your card details directly with Stripe or via Apple Pay / Google Pay; **we never see your full card details**.
+Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Ireland. When you put money on an alarm, Stripe only **reserves** the amount on your payment method. It is charged only if you overslept (see section 4). You enter your card details directly with Stripe or via Apple Pay / Google Pay; **we never see your full card details**.
 
 We send Stripe your email address, your account ID, the ID and date of the pledge, and the amount. Stripe also processes payment data as well as device, connection and usage data from the payment process in order to handle payments, prevent fraud and improve its products. Stripe is itself responsible for part of this (e.g. fraud prevention, legal obligations). Data may be transferred to the USA, based on the EU-U.S. Data Privacy Framework and the EU Standard Contractual Clauses. Legal basis: Art. 6(1)(b) GDPR; fraud prevention Art. 6(1)(f) GDPR. Privacy at Stripe: https://stripe.com/privacy
 

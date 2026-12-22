@@ -31,7 +31,7 @@ Stand: 22. Dezember 2026 · [English version](/wakedeal/terms/)
 
 (2) Mit dem Abschluss verpflichtest du dich, uns den Einsatzbetrag zu zahlen, **wenn du den Beweis nicht rechtzeitig erbringst** (§ 5). Erbringst du ihn rechtzeitig, schuldest du nichts.
 
-(3) Der Betrag wird auf deinem Zahlungsmittel nur **vorgemerkt** (reserviert) und erst abgebucht, wenn der Einsatz verloren ist. Sonst geben wir die Vormerkung frei; je nach Bank kann das einige Tage dauern.
+(3) Der Betrag wird auf deinem Zahlungsmittel nur **vorgemerkt** (reserviert) und erst abgebucht, wenn der Einsatz verschlafen ist (§ 5). Sonst geben wir die Vormerkung frei; je nach Bank kann das einige Tage dauern.
 
 (4) Nach dem Einsetzen und nach jeder Änderung bestätigen wir dir den Einsatz per E-Mail, mit den wichtigsten Angaben und diesen Nutzungsbedingungen.
 
@@ -49,18 +49,15 @@ Stand: 22. Dezember 2026 · [English version](/wakedeal/terms/)
 
 ## § 6 Änderungen und Löschen nach dem Bestätigen
 
-Grundsatz: Strenger machen ist jederzeit möglich, lockerer machen kostet.
+(1) **Bis zur Weckzeit kannst du den Wecker jederzeit kostenlos löschen.** Damit endet der Einsatz, du zahlst nichts und wir geben die Vormerkung frei. Dafür braucht die App kurz Internet; erst wenn sie das Löschen anzeigt, ist der Einsatz beendet. In den ersten **10 Minuten** nach dem Bestätigen (in der App „Stornieren“) bleibt deine Serie erhalten, danach endet sie.
 
-(1) In den ersten **10 Minuten** nach dem Bestätigen kannst du den Einsatz kostenlos stornieren, solange die Weckzeit noch nicht erreicht ist. Willst du später geweckt werden, storniere und bestätige den Wecker neu.
-
-(2) Danach gilt:
+(2) Willst du den Wecker nur ändern, gilt nach den ersten 10 Minuten:
 - Die Weckzeit kann bis **1 Stunde vor dem Wecker früher** gestellt werden, höchstens **3 Stunden** vor die ursprünglich bestätigte Weckzeit. Die neue Uhrzeit muss mindestens 1 Stunde in der Zukunft liegen. Später stellen ist nicht mehr möglich.
 - Der Einsatz kann nur **erhöht** werden (höchstens 20 €). Dabei wird eine neue Vormerkung über den Gesamtbetrag angelegt und die alte freigegeben.
 - Die Beweisart kann nicht geändert werden.
 - Ab 1 Stunde vor dem Wecker ist nur noch Löschen möglich.
 
-(3) **Löschst du den Wecker nach Ablauf der 10 Minuten, ist der Einsatz verloren** und wird sofort abgebucht; ein Einspruch in der App ist dann nicht möglich. Wenn etwas nicht stimmt, schreib uns an wakedeal@dolabst.de; wir sehen es uns an. Für das Abmelden und das Löschen des Kontos gilt § 3 Absatz 4.
-<!-- ⚠️ Kritischste Stelle: § 309 Nr. 6 BGB (Vertragsstrafe, wenn sich der Kunde vom Vertrag löst). Rückfallebene, falls unwirksam: Löschen nach 10 Min. entfernt nur den Wecker, der Einsatz läuft normal weiter (Beweis am Morgen = Geld frei). -->
+(3) **Ab der Weckzeit** ist Löschen nicht mehr möglich. Dann zählt nur noch der Beweis (§ 5); hast du verschlafen, kannst du Einspruch einlegen (§ 7). Für das Abmelden und das Löschen des Kontos gilt § 3 Absatz 4.
 
 ## § 7 Einspruch
 

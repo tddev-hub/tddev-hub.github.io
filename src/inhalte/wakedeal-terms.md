@@ -32,7 +32,7 @@ This is a translation for your convenience. If the two versions differ, the Germ
 
 (2) By making a pledge, you undertake to pay us the pledged amount **if you do not provide the proof in time** (§ 5). If you provide it in time, you owe nothing.
 
-(3) The amount is only **reserved** on your payment method and is charged only if the pledge is lost. Otherwise we release the reservation; depending on your bank, this can take a few days.
+(3) The amount is only **reserved** on your payment method and is charged only if the pledge counts as overslept (§ 5). Otherwise we release the reservation; depending on your bank, this can take a few days.
 
 (4) After you make a pledge and after every change, we confirm it by email with the key details and these terms (in German).
 
@@ -50,17 +50,15 @@ This is a translation for your convenience. If the two versions differ, the Germ
 
 ## § 6 Changes and deletion after confirming
 
-Principle: Making it stricter is always possible, making it easier costs you.
+(1) **Until the alarm time, you can delete the alarm free of charge at any time.** This ends the pledge, you pay nothing and we release the reservation. The app briefly needs internet for this; the pledge has only ended once the app shows the deletion. In the first **10 minutes** after confirming ("Cancel" in the app) you keep your streak; after that it ends.
 
-(1) In the first **10 minutes** after confirming, you can cancel the pledge free of charge, as long as the alarm time has not been reached. If you want to be woken later, cancel and confirm the alarm again.
-
-(2) After that:
+(2) If you only want to change the alarm, the following applies after the first 10 minutes:
 - The alarm can be set **earlier until 1 hour before the alarm**, by at most **3 hours** before the alarm time you originally confirmed. The new time must be at least 1 hour in the future. Setting it later is no longer possible.
 - The pledge can only be **increased** (up to €20). A new reservation for the total amount is made and the old one is released.
 - The type of proof cannot be changed.
 - From 1 hour before the alarm, only deletion is possible.
 
-(3) **If you delete the alarm after the 10 minutes, the pledge is lost** and is charged immediately; an appeal in the app is then not possible. If something is wrong, write to us at wakedeal@dolabst.de and we will look into it. For signing out and deleting your account, § 3 (4) applies.
+(3) **From the alarm time on**, deletion is no longer possible. Then only the proof counts (§ 5); if you overslept, you can appeal (§ 7). For signing out and deleting your account, § 3 (4) applies.
 
 ## § 7 Appeal
 
