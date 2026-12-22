@@ -21,6 +21,8 @@ const alt = git('ls-tree', '-r', '--name-only', ref).toString().trim().split('\n
   .filter(p => !p.startsWith('_') && !p.startsWith('.') && !p.includes('/_'))
   // Bewusst entfernt (Theo, 16.12.2026): Kundendaten gehören nicht ins öffentliche Repo.
   .filter(p => !ENTFERNT.some(e => p.startsWith(e)));
+// Neues WakeDeal-Symbol „Nachtblau“ (Theo, 22.12.2026): Adresse bleibt, Bild darf sich ändern.
+const NEUES_BILD = ['wakedeal/symbol.svg'];
 let fehler = 0, ok = 0;
 // Bewusste, von Theo gewünschte Änderungen (15.12.2026): „Briefing“ heißt jetzt „Kundenbereich“, Adressen bleiben.
 const ERLAUBT = {
@@ -42,6 +44,7 @@ const kopf = h => ({
 for (const pfad of alt) {
   const neu = join(dist, pfad);
   if (!existsSync(neu)) { fehlt(`fehlt: /${pfad}`); continue; }
+  if (NEUES_BILD.includes(pfad)) { ok++; continue; }
   const vorher = git('show', `${ref}:${pfad}`);
   const nachher = readFileSync(neu);
   if (!pfad.endsWith('index.html')) {
