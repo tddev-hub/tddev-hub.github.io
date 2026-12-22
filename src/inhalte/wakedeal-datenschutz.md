@@ -124,10 +124,11 @@ Beides geht jederzeit in der App (Einstellungen). Läuft gerade noch ein Einsatz
 
 Beim Löschen werden dein Konto und alle zugehörigen Daten aus unserer Datenbank entfernt. Kurz danach löschen wir automatisch auch deinen Kundeneintrag bei Stripe; nur dafür merken wir uns bis dahin deine Stripe-Kundennummer. Ist noch ein Betrag vorgemerkt oder ein Einspruch offen, rechnen wir erst ab und löschen das Konto danach automatisch, in der Regel innerhalb von etwa einer Woche. Setzt du in dieser Zeit erneut Geld ein, bleibt das Konto bestehen.
 
+Hast du dich mit Apple angemeldet, bestätigst du das Löschen auf dem iPhone kurz mit Apple. Damit heben wir auch die Verknüpfung zwischen deinem Apple Account und WakeDeal auf. Klappt das nicht, sagt dir die App Bescheid; du kannst die Verknüpfung dann in den iPhone-Einstellungen unter deinem Namen bei „Mit Apple anmelden“ selbst entfernen.
+
 Nicht automatisch gelöscht werden:
 
 - **Zahlungen bei Stripe:** Zahlungsbelege müssen wir aufbewahren (Abschnitt 8). Stripe behält dazu auch die Kundennummer und kann Daten aus eigenen gesetzlichen Pflichten länger speichern.
-- **Die Verknüpfung mit Apple:** Du kannst sie in den iPhone-Einstellungen unter deinem Namen bei „Mit Apple anmelden“ entfernen.
 - **Daten auf deinem Handy:** Sie verschwinden, wenn du die App löschst.
 
 ## 8. Gesetzliche Aufbewahrung
