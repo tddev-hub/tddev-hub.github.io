@@ -66,7 +66,7 @@ Mehr dazu bei Google: https://developers.google.com/ml-kit/ios-data-disclosure
 |---|---|---|---|
 | E-Mail-Adresse (bei „Mit Apple anmelden“ ggf. eine von Apple weitergeleitete Adresse), Konto-ID, Art der Anmeldung, Kennung von Apple | Konto, Anmeldung, Kontakt zu deinen Einsätzen | Art. 6 Abs. 1 lit. b DSGVO (Vertrag) | bis zur Löschung des Kontos |
 | Anmeldungen: Zeitpunkt, IP-Adresse, technische Angaben zur App bzw. zum Gerät | angemeldet bleiben, Schutz vor Missbrauch | Art. 6 Abs. 1 lit. b und f DSGVO | bis zum Abmelden, spätestens bis zur Löschung des Kontos |
-| Einsätze: Datum, Weckzeit (auch die zuerst bestätigte), Betrag, Beweisart, Ergebnis (geschafft, verschlafen, storniert, abgebrochen), Zeitpunkte von Bestätigung, Beweis und Ergebnis, Zahlungsstatus | Durchführung und Abrechnung des Einsatzes | Art. 6 Abs. 1 lit. b DSGVO | bis zur Löschung des Kontos; Zahlungsbelege siehe Abschnitt 8 |
+| Einsätze: Datum, Weckzeit (auch die zuerst bestätigte), Betrag, Beweisart, Ergebnis (geschafft, verschlafen, storniert, gelöscht), Zeitpunkte von Bestätigung, Beweis und Ergebnis, Zahlungsstatus | Durchführung und Abrechnung des Einsatzes | Art. 6 Abs. 1 lit. b DSGVO | bis zur Löschung des Kontos; Zahlungsbelege siehe Abschnitt 8 |
 | Einsprüche: dein Grund, Zeitpunkt, Entscheidung | Bearbeitung deines Einspruchs | Art. 6 Abs. 1 lit. b DSGVO | bis zur Löschung des Kontos |
 | Kundennummer und Zahlungs-Kennungen von Stripe | Zuordnung der Zahlungen | Art. 6 Abs. 1 lit. b DSGVO | bis zur Löschung des Kontos |
 | Zeitpunkte deiner letzten Bezahlversuche | Schutz vor Missbrauch (höchstens 20 pro Stunde) | Art. 6 Abs. 1 lit. f DSGVO | bis zum nächsten Bezahlversuch nach Ablauf einer Stunde, spätestens bis zur Löschung des Kontos |
@@ -81,11 +81,10 @@ Was **nicht** auf den Server kommt: Einsätze mit 0 € (Ehrenwort), Fotos, Kame
 
 Unser Server rechnet Einsätze automatisch ab:
 
-- **Geschafft oder rechtzeitig storniert:** Der vorgemerkte Betrag wird freigegeben.
+- **Geschafft oder vor der Weckzeit storniert bzw. gelöscht:** Der vorgemerkte Betrag wird freigegeben.
 - **Verschlafen:** Du erbringst bis 30 Minuten nach der Weckzeit keinen Beweis oder gibst auf. Meldet sich die App bis 2 Stunden nach der Weckzeit nicht, wertet der Server den Einsatz ebenfalls als verschlafen. Hast du den Beweis rechtzeitig erbracht und warst nur offline, wird er nachgemeldet, solange noch nicht abgebucht ist. Ohne Einspruch wird der Betrag nach 24 Stunden abgebucht.
-- **Wecker nach mehr als 10 Minuten gelöscht:** Der Einsatz ist verloren und wird abgebucht.
 
-Diese automatische Entscheidung ist für die Erfüllung des Vertrags erforderlich (Art. 22 Abs. 2 lit. a DSGVO). Hast du verschlafen, kannst du innerhalb von 24 Stunden in der App **Einspruch** einlegen. Darüber entscheidet ein Mensch; ohne Entscheidung innerhalb von 6 Tagen gilt der Einspruch automatisch als angenommen. In jedem Fall, auch nach dem Löschen eines Weckers, kannst du uns an wakedeal@dolabst.de schreiben, deinen Standpunkt darlegen, die Entscheidung anfechten und von einem Menschen prüfen lassen.
+Diese automatische Entscheidung ist für die Erfüllung des Vertrags erforderlich (Art. 22 Abs. 2 lit. a DSGVO). Hast du verschlafen, kannst du innerhalb von 24 Stunden in der App **Einspruch** einlegen. Darüber entscheidet ein Mensch; ohne Entscheidung innerhalb von 6 Tagen gilt der Einspruch automatisch als angenommen. In jedem Fall kannst du uns an wakedeal@dolabst.de schreiben, deinen Standpunkt darlegen, die Entscheidung anfechten und von einem Menschen prüfen lassen.
 
 ## 5. Dienste, die wir einsetzen
 
@@ -93,7 +92,7 @@ Diese automatische Entscheidung ist für die Erfüllung des Vertrags erforderlic
 Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapur 049513. Unsere Datenbank liegt in der EU (Irland). Mit Supabase besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO). Einzelne Daten wie Systemprotokolle können auch außerhalb der EU verarbeitet werden; das geschieht auf Grundlage der EU-Standardvertragsklauseln.
 
 ### Stripe (Zahlungen)
-Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Irland. Wenn du Geld einsetzt, wird der Betrag über Stripe auf deinem Zahlungsmittel nur **vorgemerkt**. Abgebucht wird er nur, wenn der Einsatz verloren ist (siehe Abschnitt 4). Deine Kartendaten gibst du direkt bei Stripe bzw. über Apple Pay / Google Pay ein; **wir sehen deine vollständigen Kartendaten nie**.
+Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Irland. Wenn du Geld einsetzt, wird der Betrag über Stripe auf deinem Zahlungsmittel nur **vorgemerkt**. Abgebucht wird er nur, wenn du verschlafen hast (siehe Abschnitt 4). Deine Kartendaten gibst du direkt bei Stripe bzw. über Apple Pay / Google Pay ein; **wir sehen deine vollständigen Kartendaten nie**.
 
 Wir übermitteln an Stripe deine E-Mail-Adresse, deine Konto-ID, die Kennung und das Datum des Einsatzes und den Betrag. Stripe verarbeitet außerdem Zahlungsdaten sowie Geräte-, Verbindungs- und Nutzungsdaten des Bezahlvorgangs, um Zahlungen abzuwickeln, Betrug zu verhindern und seine Produkte zu verbessern. Für einen Teil davon (z. B. Betrugsprävention, gesetzliche Pflichten) ist Stripe selbst verantwortlich. Daten können in die USA übertragen werden, auf Grundlage des EU-US Data Privacy Framework und der EU-Standardvertragsklauseln. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO; Betrugsprävention Art. 6 Abs. 1 lit. f DSGVO. Datenschutz bei Stripe: https://stripe.com/de/privacy
 
