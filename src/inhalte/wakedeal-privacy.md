@@ -124,10 +124,11 @@ You can do both in the app at any time (Settings). If a pledge is still running,
 
 Deleting removes your account and all associated data from our database. Shortly afterwards we also automatically delete your customer entry at Stripe; only for this purpose we keep your Stripe customer number until then. If an amount is still reserved or an appeal is open, we settle first and then delete the account automatically, usually within about a week. If you put money on an alarm again during that time, the account is kept.
 
+If you signed in with Apple, you briefly confirm the deletion with Apple on your iPhone. This lets us also remove the link between your Apple Account and WakeDeal. If that does not work, the app tells you; you can then remove the link yourself in the iPhone settings under your name at "Sign in with Apple".
+
 Not deleted automatically:
 
 - **Payments at Stripe:** We have to keep payment records (section 8). Stripe also keeps the customer number for these and may store data longer because of its own legal obligations.
-- **The link with Apple:** You can remove it in the iPhone settings under your name at "Sign in with Apple".
 - **Data on your phone:** It disappears when you delete the app.
 
 ## 8. Statutory retention
