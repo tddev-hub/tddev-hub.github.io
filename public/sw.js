@@ -1,7 +1,7 @@
 // Service Worker für dolabst.de als App (PWA).
 // Seiten kommen immer zuerst frisch aus dem Netz; nur ohne Netz wird die gespeicherte Fassung gezeigt.
 // App-Seiten (FullOut, RIVET, WakeDeal, Privacy) und der Kundenbereich werden bewusst NICHT angefasst.
-const STAND = 'dolabst-v1';
+const STAND = 'dolabst-v2';
 const VORAB = ['/', '/impressum/', '/datenschutz/', '/manifest.webmanifest', '/app/icon-192.png', '/logo/dolabst-logo-hell.svg', '/logo/dolabst-logo-dunkel.svg', '/logo/dolabst-zeichen-hell.svg', '/fullout/symbol.png', '/rivet/symbol.png', '/wakedeal/symbol.svg'];
 const AUSGENOMMEN = /^\/(fullout|rivet|wakedeal|privacy|briefing|kunde)\//;
 
