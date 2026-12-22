@@ -1,7 +1,7 @@
 
 # Nutzungsbedingungen für WakeDeal
 
-Stand: 17. November 2026
+Stand: 22. Dezember 2026 · [English version](/wakedeal/terms/)
 
 ## § 1 Anbieter und Geltung
 
@@ -11,17 +11,19 @@ Stand: 17. November 2026
 
 ## § 2 Was WakeDeal ist
 
-(1) WakeDeal ist ein Wecker, mit dem du dich selbst zum Aufstehen verpflichtest. Morgens erbringst du einen Beweis (Foto eines Gegenstands, Barcode oder Schritte), dass du aufgestanden bist.
+(1) WakeDeal ist ein Wecker, mit dem du dich selbst zum Aufstehen verpflichtest. Morgens erbringst du einen Beweis (Foto eines Gegenstands, Barcode oder Schritte), dass du aufgestanden bist. Beim Foto-Beweis wählt die App einen Gegenstand zufällig aus deiner Auswahl; morgens kannst du ihn bis zu zweimal wechseln.
 
 (2) Du kannst ohne Geld („Ehrenwort“) oder mit einem Geldeinsatz zwischen 1 € und 20 € teilnehmen. **Bei einem Geldeinsatz kannst du nichts gewinnen.** Schaffst du es, zahlst du nichts. Verschläfst du, zahlst du den Einsatz an uns. Der Einsatz ist kein Glücksspiel und keine Spende; er ist ein freiwilliges Strafversprechen, mit dem du dich selbst unter Druck setzt.
 
 ## § 3 Konto und Mindestalter
 
-(1) Für Geldeinsätze brauchst du ein Konto (Anmeldung mit Apple oder per E-Mail-Link).
+(1) Für Geldeinsätze brauchst du ein Konto (Anmeldung mit Apple oder per E-Mail-Code).
 
 (2) Geldeinsätze sind nur Personen ab **18 Jahren** erlaubt, die unbeschränkt geschäftsfähig sind.
 
-(3) Halte deine Anmeldedaten geheim. Du kannst dein Konto jederzeit in der App löschen, außer solange ein Einsatz läuft.
+(3) Halte deine Anmeldedaten geheim, auch die Codes, die wir dir per E-Mail schicken.
+
+(4) Du kannst dich jederzeit in der App abmelden und dein Konto löschen. Läuft dabei noch ein Einsatz, wird er beendet: **Vor der Weckzeit** wird er storniert und du zahlst nichts. **Ab der Weckzeit** gilt er als verschlafen (§ 5). Ist beim Löschen noch etwas abzurechnen, löschen wir das Konto direkt nach der Abrechnung.
 
 ## § 4 Abschluss eines Einsatzes
 
@@ -31,28 +33,33 @@ Stand: 17. November 2026
 
 (3) Der Betrag wird auf deinem Zahlungsmittel nur **vorgemerkt** (reserviert) und erst abgebucht, wenn der Einsatz verloren ist. Sonst geben wir die Vormerkung frei; je nach Bank kann das einige Tage dauern.
 
+(4) Nach dem Einsetzen und nach jeder Änderung bestätigen wir dir den Einsatz per E-Mail, mit den wichtigsten Angaben und diesen Nutzungsbedingungen.
 
 ## § 5 Wann der Einsatz gewonnen bzw. verloren ist
 
 (1) **Geschafft:** Du erbringst den Beweis in der App innerhalb von **30 Minuten nach der Weckzeit** (Kulanzzeit). Dann wird die Vormerkung freigegeben.
 
-(2) **Verschlafen:** Du erbringst keinen Beweis innerhalb der Kulanzzeit oder tippst auf „Aufgeben“. Meldet sich die App bis **2 Stunden** nach der Weckzeit nicht (z. B. Handy aus, kein Internet), gilt der Einsatz ebenfalls als verschlafen; spätere Meldungen werden nicht berücksichtigt.
+(2) **Verschlafen:** Du erbringst keinen Beweis innerhalb der Kulanzzeit oder tippst auf „Aufgeben“. Meldet sich die App bis **2 Stunden** nach der Weckzeit nicht (z. B. Handy aus, kein Internet), gilt der Einsatz ebenfalls als verschlafen.
 
-(3) Ist der Einsatz verschlafen und legst du nicht innerhalb von 24 Stunden Einspruch ein (§ 7), wird der Betrag abgebucht.
+(3) **Beweis ohne Internet:** Hast du den Beweis innerhalb der Kulanzzeit erbracht und war nur dein Handy offline, schickt die App ihn nach, sobald du sie wieder mit Internet öffnest. Er zählt, solange der Einsatz noch nicht abgebucht ist.
+
+(4) Ist der Einsatz verschlafen und legst du nicht innerhalb von 24 Stunden Einspruch ein (§ 7), wird der Betrag abgebucht.
+
+(5) Nach jeder Abbuchung schicken wir dir eine Zahlungsbestätigung per E-Mail.
 
 ## § 6 Änderungen und Löschen nach dem Bestätigen
 
 Grundsatz: Strenger machen ist jederzeit möglich, lockerer machen kostet.
 
-(1) In den ersten **10 Minuten** nach dem Bestätigen kannst du alles rückgängig machen oder den Wecker kostenlos löschen.
+(1) In den ersten **10 Minuten** nach dem Bestätigen kannst du den Einsatz kostenlos stornieren, solange die Weckzeit noch nicht erreicht ist. Willst du später geweckt werden, storniere und bestätige den Wecker neu.
 
 (2) Danach gilt:
-- Die Weckzeit kann bis **1 Stunde vor dem Wecker früher** gestellt werden; die neue Uhrzeit muss mindestens 1 Stunde in der Zukunft liegen. Später stellen ist nur in den ersten 10 Minuten möglich.
+- Die Weckzeit kann bis **1 Stunde vor dem Wecker früher** gestellt werden, höchstens **3 Stunden** vor die ursprünglich bestätigte Weckzeit. Die neue Uhrzeit muss mindestens 1 Stunde in der Zukunft liegen. Später stellen ist nicht mehr möglich.
 - Der Einsatz kann nur **erhöht** werden (höchstens 20 €). Dabei wird eine neue Vormerkung über den Gesamtbetrag angelegt und die alte freigegeben.
 - Die Beweisart kann nicht geändert werden.
 - Ab 1 Stunde vor dem Wecker ist nur noch Löschen möglich.
 
-(3) **Löschst du den Wecker nach Ablauf der 10 Minuten, ist der Einsatz verloren** und wird sofort abgebucht; ein Einspruch ist dann nicht möglich.
+(3) **Löschst du den Wecker nach Ablauf der 10 Minuten, ist der Einsatz verloren** und wird sofort abgebucht; ein Einspruch in der App ist dann nicht möglich. Wenn etwas nicht stimmt, schreib uns an wakedeal@dolabst.de; wir sehen es uns an. Für das Abmelden und das Löschen des Kontos gilt § 3 Absatz 4.
 <!-- ⚠️ Kritischste Stelle: § 309 Nr. 6 BGB (Vertragsstrafe, wenn sich der Kunde vom Vertrag löst). Rückfallebene, falls unwirksam: Löschen nach 10 Min. entfernt nur den Wecker, der Einsatz läuft normal weiter (Beweis am Morgen = Geld frei). -->
 
 ## § 7 Einspruch
@@ -61,7 +68,7 @@ Grundsatz: Strenger machen ist jederzeit möglich, lockerer machen kostet.
 
 (2) Über den Einspruch entscheiden wir als Mensch, in der Regel innerhalb weniger Tage. Bis zur Entscheidung wird nicht abgebucht. Entscheiden wir nicht innerhalb von 6 Tagen, gilt der Einspruch als angenommen.
 
-(3) Wir entscheiden nach billigem Ermessen. Wir nehmen einen Einspruch insbesondere an, wenn der Fehler bei der App oder bei uns liegt. Das Ergebnis siehst du in der App.
+(3) Wir entscheiden nach billigem Ermessen. Wir nehmen einen Einspruch insbesondere an, wenn der Fehler bei der App oder bei uns liegt. Das Ergebnis siehst du in der App und bekommst es per E-Mail.
 
 (4) Dein Recht, dich an deine Bank, an Gerichte oder an Verbraucherstellen zu wenden, bleibt unberührt. Bitte nutze trotzdem zuerst den Einspruch – eine Rückbuchung über die Bank verursacht hohe Gebühren.
 
