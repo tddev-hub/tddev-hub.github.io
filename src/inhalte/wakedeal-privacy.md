@@ -1,6 +1,6 @@
 # Privacy Policy for the WakeDeal App
 
-Last updated: December 22, 2026 · [Deutsche Fassung](/wakedeal/datenschutz/)
+Last updated: December 27, 2026 · [Deutsche Fassung](/wakedeal/datenschutz/)
 
 ## 1. Controller
 
@@ -23,7 +23,7 @@ The app stores this data only on your phone. We have no access to it:
 - alarm settings (time, type of proof, pledge amount, number of steps) and the alarm currently set
 - evening reminder (time, on/off)
 - history and streak, including the two free days at the start
-- the saved barcode (only the character string, no image) and the symbol you chose for it
+- the saved barcode (only the character string, no image)
 - the objects you have excluded
 - the information shown in the iPhone widget (alarm time, pledge, streak)
 - if you are signed in: your sign-in and reports that could not be sent to our server yet without internet
@@ -94,7 +94,7 @@ Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapore 049513. O
 ### Stripe (payments)
 Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Ireland. When you put money on an alarm, Stripe only **reserves** the amount on your payment method. It is charged only if you overslept (see section 4). You enter your card details directly with Stripe or via Apple Pay / Google Pay; **we never see your full card details**.
 
-We send Stripe your email address, your account ID, the ID and date of the pledge, and the amount. Stripe also processes payment data as well as device, connection and usage data from the payment process in order to handle payments, prevent fraud and improve its products. Stripe is itself responsible for part of this (e.g. fraud prevention, legal obligations). Data may be transferred to the USA, based on the EU-U.S. Data Privacy Framework and the EU Standard Contractual Clauses. Legal basis: Art. 6(1)(b) GDPR; fraud prevention Art. 6(1)(f) GDPR. Privacy at Stripe: https://stripe.com/privacy
+We send Stripe your account ID, the ID and date of the pledge, and the amount, but not your email address. Stripe also processes payment data as well as device, connection and usage data from the payment process in order to handle payments, prevent fraud and improve its products. Stripe is itself responsible for part of this (e.g. fraud prevention, legal obligations). Data may be transferred to the USA, based on the EU-U.S. Data Privacy Framework and the EU Standard Contractual Clauses. Legal basis: Art. 6(1)(b) GDPR; fraud prevention Art. 6(1)(f) GDPR. Privacy at Stripe: https://stripe.com/privacy
 
 ### Apple Pay / Google Pay
 If you use Apple Pay or Google Pay, the privacy policies of Apple (https://www.apple.com/legal/privacy/) or Google (https://policies.google.com/privacy) also apply. We do not receive full card details from them.

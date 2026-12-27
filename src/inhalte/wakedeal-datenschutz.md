@@ -1,6 +1,6 @@
 # Datenschutzerklärung für die App WakeDeal
 
-Stand: 22. Dezember 2026 · [English version](/wakedeal/privacy/)
+Stand: 27. Dezember 2026 · [English version](/wakedeal/privacy/)
 
 ## 1. Verantwortlicher
 
@@ -23,7 +23,7 @@ Diese Daten speichert die App nur auf deinem Handy. Wir haben darauf keinen Zugr
 - Wecker-Einstellungen (Uhrzeit, Beweisart, Einsatzhöhe, Schrittzahl) und der gerade gestellte Wecker
 - Abend-Erinnerung (Uhrzeit, an/aus)
 - Verlauf und Serie, auch die beiden geschenkten Tage zum Start
-- der hinterlegte Barcode (nur die Zeichenfolge, kein Bild) und das Symbol, das du dafür gewählt hast
+- der hinterlegte Barcode (nur die Zeichenfolge, kein Bild)
 - die Gegenstände, die du ausgeschlossen hast
 - der Stand für das Widget auf dem iPhone (Weckzeit, Einsatz, Serie)
 - wenn du angemeldet bist: deine Anmeldung und Meldungen, die ohne Internet noch nicht an unseren Server gesendet wurden
@@ -94,7 +94,7 @@ Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapur 049513. Un
 ### Stripe (Zahlungen)
 Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Irland. Wenn du Geld einsetzt, wird der Betrag über Stripe auf deinem Zahlungsmittel nur **vorgemerkt**. Abgebucht wird er nur, wenn du verschlafen hast (siehe Abschnitt 4). Deine Kartendaten gibst du direkt bei Stripe bzw. über Apple Pay / Google Pay ein; **wir sehen deine vollständigen Kartendaten nie**.
 
-Wir übermitteln an Stripe deine E-Mail-Adresse, deine Konto-ID, die Kennung und das Datum des Einsatzes und den Betrag. Stripe verarbeitet außerdem Zahlungsdaten sowie Geräte-, Verbindungs- und Nutzungsdaten des Bezahlvorgangs, um Zahlungen abzuwickeln, Betrug zu verhindern und seine Produkte zu verbessern. Für einen Teil davon (z. B. Betrugsprävention, gesetzliche Pflichten) ist Stripe selbst verantwortlich. Daten können in die USA übertragen werden, auf Grundlage des EU-US Data Privacy Framework und der EU-Standardvertragsklauseln. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO; Betrugsprävention Art. 6 Abs. 1 lit. f DSGVO. Datenschutz bei Stripe: https://stripe.com/de/privacy
+Wir übermitteln an Stripe deine Konto-ID, die Kennung und das Datum des Einsatzes und den Betrag, nicht aber deine E-Mail-Adresse. Stripe verarbeitet außerdem Zahlungsdaten sowie Geräte-, Verbindungs- und Nutzungsdaten des Bezahlvorgangs, um Zahlungen abzuwickeln, Betrug zu verhindern und seine Produkte zu verbessern. Für einen Teil davon (z. B. Betrugsprävention, gesetzliche Pflichten) ist Stripe selbst verantwortlich. Daten können in die USA übertragen werden, auf Grundlage des EU-US Data Privacy Framework und der EU-Standardvertragsklauseln. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO; Betrugsprävention Art. 6 Abs. 1 lit. f DSGVO. Datenschutz bei Stripe: https://stripe.com/de/privacy
 
 ### Apple Pay / Google Pay
 Wenn du Apple Pay oder Google Pay nutzt, gelten zusätzlich die Datenschutzbestimmungen von Apple (https://www.apple.com/legal/privacy/) bzw. Google (https://policies.google.com/privacy). Wir erhalten von dort keine vollständigen Kartendaten.
